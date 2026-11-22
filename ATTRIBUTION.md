@@ -15,7 +15,8 @@ license text is at the source repository.
 
 ## pstack — MIT
 
-Copyright (c) 2026 Lauren Tan. Source: <https://github.com/cursor/plugins> (pstack).
+Copyright (c) 2026 Lauren Tan. Source: <https://github.com/cursor/plugins>
+(pstack).
 
 `skills/autonomous-run` adapts the `autonomous-run` playbook of `poteto-mode`,
 through the `pstack-claude` port by Michael Denyer, and now carries the design

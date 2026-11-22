@@ -17,7 +17,7 @@ path unless you configure it.
 
 Each skill is one directory with a `SKILL.md`:
 
-```
+```text
 skills/
   diagnosing-bugs/
     SKILL.md
@@ -45,6 +45,7 @@ short.
 | Skill                       | Use it when                                                         |
 | --------------------------- | ------------------------------------------------------------------- |
 | `code-review`               | Reviewing a branch, a PR, or work in progress.                      |
+| `no-comments`               | Comments restate code, excuse a hack, or went stale.                |
 | `fix-pr`                    | CI is red, the branch conflicts, or review comments need an answer. |
 | `diagnosing-bugs`           | Something is broken, failing, or slow.                              |
 | `blast-radius`              | A change may break code that the diff does not touch.               |

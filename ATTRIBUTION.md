@@ -20,7 +20,9 @@ Copyright (c) 2026 Lauren Tan. Source: <https://github.com/cursor/plugins> (psta
 `skills/autonomous-run` adapts the `autonomous-run` playbook of `poteto-mode`,
 through the `pstack-claude` port by Michael Denyer, and now carries the design
 phases of pstack's `figure-it-out`. `skills/catch-up` is adapted from pstack's
-`ketchup`. Several other skills adapt pstack principles and structure.
+`ketchup`. `skills/no-comments` adapts pstack's `no-comments` skill and its
+`comment-sicko` agent, and adds the ADR step, the issue step, and the ratchet.
+Several other skills adapt pstack principles and structure.
 
 ## Matt Pocock skills — MIT
 
@@ -32,6 +34,9 @@ Installed here: `handoff`, `grilling` (with the questionnaire section of
 
 `skills/pr` also adapts the `show-me` pull request template by Dex Horthy
 (Humanlayer, MIT), through `mattpocock/skills`.
+
+The comment categories in `skills/no-comments` follow a prompt by Matt Pocock.
+The skill adds the ADR step, the issue step, and the ratchet.
 
 ## MIT License
 

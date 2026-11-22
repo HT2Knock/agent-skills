@@ -46,6 +46,8 @@ short.
 | --------------------------- | ------------------------------------------------------------------- |
 | `code-review`               | Reviewing a branch, a PR, or work in progress.                      |
 | `no-comments`               | Comments restate code, excuse a hack, or went stale.                |
+| `why`                       | Why the code is shaped this way, from commits and PRs.              |
+| `prototype`                 | One design question needs running code to settle it.                |
 | `fix-pr`                    | CI is red, the branch conflicts, or review comments need an answer. |
 | `diagnosing-bugs`           | Something is broken, failing, or slow.                              |
 | `blast-radius`              | A change may break code that the diff does not touch.               |
@@ -71,6 +73,9 @@ short.
 | `wip-handoff`       | Moving work to knockon before the Mac sleeps.         |
 | `show-me-your-work` | Keeping a decision trail for long or unattended work. |
 | `grilling`          | Stress-testing a plan or a decision.                  |
+| `research`          | A question needs primary sources and a cited file.    |
+| `to-tickets`        | Splitting a spec or plan into ordered tickets.        |
+| `retro`             | A mistake should become a check, not a note.          |
 
 ### Tools
 

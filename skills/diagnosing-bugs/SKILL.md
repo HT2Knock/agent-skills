@@ -131,6 +131,8 @@ Judge the red by its content, not its presence. An exception, an empty result ag
 
 Never weaken a test to make a fix look right, and never change a test to match a wrong implementation. When every usable seam is too expensive (broad harness setup, brittle mocks, production-only state), prefer no new test over a bad one. Use the closest executable check instead: a targeted script, a manual repro command, a browser run, or a focused integration check. Say which one you used.
 
+When the symptom is slowness, a green test is not a number. Read [`BENCHMARKS.md`](BENCHMARKS.md) before you report a before and after.
+
 ## Phase 6: Cleanup
 
 Required before declaring done:
@@ -140,3 +142,4 @@ Required before declaring done:
 - [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
 - [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)
 - [ ] The hypothesis that turned out correct is stated in the commit / PR message, so the next debugger learns
+- [ ] When the same mistake could return, the `retro` skill has turned it into a check

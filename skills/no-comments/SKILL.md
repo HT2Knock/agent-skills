@@ -32,6 +32,8 @@ Read each comment with the code beside it. Put it in one category:
 | Stale     | It names code, a symbol, a path, or a behaviour that no longer exists.            | Delete.                                   |
 | Decision  | It records a non-obvious choice that the code cannot show, and the choice holds.  | Move it to an ADR, then delete.           |
 
+A decision earns an ADR when it is hard to reverse, surprising to a reader, and a real tradeoff. A choice that is cheap to reverse, obvious, or has no alternative stays in the commit message.
+
 These comments survive:
 
 - a legal or license header;

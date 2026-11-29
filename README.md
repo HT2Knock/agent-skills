@@ -81,8 +81,6 @@ short.
 
 | Skill            | Use it when                                          |
 | ---------------- | ---------------------------------------------------- |
-| `atlassian-cli`  | Reading or writing Jira issues and Confluence pages. |
-| `gcx`            | Querying the on-prem Grafana instance.               |
 | `rex`            | Driving Rex sessions, tabs, and terminal output.     |
 | `security-audit` | Reviewing code or a service for security problems.   |
 
@@ -91,6 +89,10 @@ short.
 Published by the library maintainer and installed here unmodified. See
 `ATTRIBUTION.md` for sources and licenses. Update them from the upstream
 repository, not by hand.
+
+"Unmodified" covers the body. In every copy the description is rewritten as the
+trigger pointer, harness-only frontmatter is removed, and `metadata.source` and
+`metadata.revision` are added, so a `diff` against upstream shows the drift.
 
 | Skill                         | Use it when                                                   |
 | ----------------------------- | ------------------------------------------------------------- |

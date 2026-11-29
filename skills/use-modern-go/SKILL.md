@@ -1,6 +1,9 @@
 ---
 name: use-modern-go
 description: Use the Modern Go Guidelines CLI whenever writing, modifying, fixing, or refactoring Go code. Apply its version-specific guidance to generated changes.
+metadata:
+  source: https://github.com/JetBrains/go-modern-guidelines
+  revision: "v0.1.1"
 ---
 
 # Modern Go Guidelines CLI

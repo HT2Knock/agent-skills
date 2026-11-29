@@ -1,10 +1,10 @@
 ---
 name: web-design-guidelines
-description: Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site against best practices".
+description: "Review UI against the Web Interface Guidelines: accessibility, keyboard use, forms, motion, and typography. Use when asked to review a UI, check accessibility, or audit UX."
 metadata:
-  author: vercel
+  source: https://github.com/vercel-labs/agent-skills
+  revision: "5a37a63"
   version: "1.1.0"
-  argument-hint: <file-or-pattern>
 ---
 
 # Web Interface Guidelines

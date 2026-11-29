@@ -86,6 +86,24 @@ short.
 | `rex`            | Driving Rex sessions, tabs, and terminal output.     |
 | `security-audit` | Reviewing code or a service for security problems.   |
 
+### Vendor skills
+
+Published by the library maintainer and installed here unmodified. See
+`ATTRIBUTION.md` for sources and licenses. Update them from the upstream
+repository, not by hand.
+
+| Skill                         | Use it when                                                   |
+| ----------------------------- | ------------------------------------------------------------- |
+| `vercel-react-best-practices` | Writing or reviewing React and Next.js for performance.       |
+| `web-design-guidelines`       | Auditing UI against the Web Interface Guidelines.             |
+| `use-modern-go`               | Writing Go against the language version the module declares.  |
+| `fallow`                      | Auditing TypeScript/JavaScript for unused code and risk.      |
+
+Work-only skills are not here. They live in the workspace that uses them, such
+as `~/work/airrlabs/adam/.agents/skills/`, which OpenCode reads for any session
+under that directory. A skill that one workspace needs does not belong in a
+shared personal repository.
+
 ## Add a skill
 
 1. Create `skills/<name>/SKILL.md`.

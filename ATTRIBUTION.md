@@ -64,6 +64,17 @@ Source: <https://github.com/JetBrains/go-modern-guidelines>.
 PowerShell example quotes the path. The Apache-2.0 license text is at the source
 repository.
 
+## Checklist Design — MIT
+
+Copyright (c) 2026 Checklist Design. Source:
+<https://github.com/Checklist-Design/skills>.
+
+`skills/checklist-design` keeps the upstream corpus of 138 checklists and the
+audit rules. The skill is modified: Claude and Figma packaging is removed, the
+critique mode is merged into `SKILL.md`, the evidence step names a saved
+verification screenshot, and the audit closes with a fix list that names the
+owning route or component.
+
 ## MIT License
 
 The MIT-licensed works above are used under the following terms:
@@ -95,3 +106,4 @@ Installed on 2026-11-29. Compare these when you check for updates.
 | `web-design-guidelines`       | `vercel-labs/agent-skills`            | `5a37a63`; rules `434b7f9`     |
 | `fallow`                      | `fallow-rs/fallow`                    | tag `v3.51.0`                  |
 | `use-modern-go`               | `JetBrains/go-modern-guidelines`      | tag `v0.1.1`                   |
+| `checklist-design`            | `Checklist-Design/skills`             | `bfae71e`, 2026-10-30          |

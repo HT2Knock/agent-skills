@@ -86,13 +86,14 @@ short.
 
 ### Vendor skills
 
-Published by the library maintainer and installed here unmodified. See
+Published by the library maintainer and installed here pinned. See
 `ATTRIBUTION.md` for sources and licenses. Update them from the upstream
 repository, not by hand.
 
-"Unmodified" covers the body. In every copy the description is rewritten as the
-trigger pointer, harness-only frontmatter is removed, and `metadata.source` and
-`metadata.revision` are added, so a `diff` against upstream shows the drift.
+A vendor body is unmodified unless its `ATTRIBUTION.md` entry says otherwise.
+In every copy the description is rewritten as the trigger pointer, harness-only
+frontmatter is removed, and `metadata.source` and `metadata.revision` are added,
+so a `diff` against upstream shows the drift.
 
 | Skill                         | Use it when                                                   |
 | ----------------------------- | ------------------------------------------------------------- |
@@ -100,6 +101,7 @@ trigger pointer, harness-only frontmatter is removed, and `metadata.source` and
 | `web-design-guidelines`       | Auditing UI against the Web Interface Guidelines.             |
 | `use-modern-go`               | Writing Go against the language version the module declares.  |
 | `fallow`                      | Auditing TypeScript/JavaScript for unused code and risk.      |
+| `checklist-design`            | Auditing a rendered screen against design checklists.         |
 
 Work-only skills are not here. They live in the workspace that uses them, such
 as `~/work/airrlabs/adam/.agents/skills/`, which OpenCode reads for any session

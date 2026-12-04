@@ -1,14 +1,19 @@
 ---
 name: handoff
-description: Compact the current conversation into a handoff document for another agent to pick up.
+description: Write the durable handoff note for the current task, so a fresh session continues without a paste. Use when the user asks for a handoff, before the context fills, or when work stops mid-task.
 ---
 
-Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace.
+Call the `handoff` tool with action `write`. The tool owns the store path, the frontmatter, the required headings, the secret check, and the git commit. Its description lists the headings.
 
-Include a "suggested skills" section in the document, naming which skills the next agent should call the Skill tool for.
+1. Pick the task key. The tool reads `ABC-123` from the branch name. Pass `task` when the branch has no key or the work is for another task.
+2. Write the body for an agent that has none of this conversation:
+   - State is the current state only. The tool keeps earlier versions in git, so drop superseded detail.
+   - Reference plans, ADRs, issues, PRs, commits, and diffs by path or URL.
+   - Quote the user's recent instructions verbatim under "User's words".
+   - Name the skills the next agent should load under "Read first".
+   - If the user passed arguments, they describe the next session's focus. Shape Goal and Next steps around them.
+3. If the tool refuses the write, fix what the refusal names and write again. For a secret, put a placeholder such as `<password>` in its place.
 
-Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
+Done when the tool returns `Wrote <path>`. Reply with that path and the Next steps section.
 
-Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
-
-If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.
+When the tool is not available, as in Pi, write the same headings to `~/.local/share/opencode/handoffs/<repository>/<task>.md` and tell the user that no commit or secret check ran.

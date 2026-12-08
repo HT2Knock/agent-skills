@@ -75,6 +75,17 @@ critique mode is merged into `SKILL.md`, the evidence step names a saved
 verification screenshot, and the audit closes with a fix list that names the
 owning route or component.
 
+## Modern Web Guidance — Apache-2.0 (code), CC-BY 4.0 (guides)
+
+Source: <https://github.com/GoogleChrome/modern-web-guidance>
+
+`skills/modern-web-guidance` adapts the upstream skill. `SKILL.md` is rewritten:
+the trigger is scoped to write-mode tasks, the attribution step is removed, and
+the workflow prefers the vendored subset over the CLI. `references/guides/`
+holds 38 unmodified upstream guide files (CC-BY 4.0). `references/index.md` is
+generated from the upstream catalog, and `scripts/update-guides.sh` re-syncs
+both from a pinned ref. The CC-BY 4.0 license text is at the source repository.
+
 ## MIT License
 
 The MIT-licensed works above are used under the following terms:
@@ -98,7 +109,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## Pinned revisions
 
-Installed on 2026-11-29. Compare these when you check for updates.
+Installed on 2026-11-29; `modern-web-guidance` added 2026-12-08. Compare these
+when you check for updates.
 
 | Skill                         | Upstream                              | Revision                       |
 | ----------------------------- | ------------------------------------- | ------------------------------ |
@@ -107,3 +119,4 @@ Installed on 2026-11-29. Compare these when you check for updates.
 | `fallow`                      | `fallow-rs/fallow`                    | tag `v3.51.0`                  |
 | `use-modern-go`               | `JetBrains/go-modern-guidelines`      | tag `v0.1.1`                   |
 | `checklist-design`            | `Checklist-Design/skills`             | `bfae71e`, 2026-10-30          |
+| `modern-web-guidance`         | `GoogleChrome/modern-web-guidance`    | `583b65a`, 2026-12-08          |

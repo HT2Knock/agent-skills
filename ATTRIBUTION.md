@@ -86,6 +86,19 @@ holds 38 unmodified upstream guide files (CC-BY 4.0). `references/index.md` is
 generated from the upstream catalog, and `scripts/update-guides.sh` re-syncs
 both from a pinned ref. The CC-BY 4.0 license text is at the source repository.
 
+## Jane Street socratic-tutor — MIT
+
+Copyright (c) 2026 Jane Street Group, LLC. Source:
+<https://github.com/janestreet/agent_skills>, commit `45a7e47` on 2026-11-30.
+
+`skills/socratic-tutor` is rewritten. The text is in Simplified Technical
+English. Lesson state moves from the chat to one topic file per subject, in a
+state root outside the repository under study. `drill` and `review` modes are
+added, the diagnostic marks untested subskills, the ASCII map becomes a
+Markdown table, and a source check, a review schedule, a session end,
+work-topic rules, and a data rule are added. The upstream skill has no
+template; `assets/topic.md` is new.
+
 ## MIT License
 
 The MIT-licensed works above are used under the following terms:
@@ -109,8 +122,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## Pinned revisions
 
-Installed on 2026-11-29; `modern-web-guidance` added 2026-12-08. Compare these
-when you check for updates.
+Installed on 2026-11-29; `modern-web-guidance` added 2026-12-08;
+`socratic-tutor` added 2026-12-12. Compare these when you check for updates.
 
 | Skill                         | Upstream                              | Revision                       |
 | ----------------------------- | ------------------------------------- | ------------------------------ |
@@ -120,3 +133,4 @@ when you check for updates.
 | `use-modern-go`               | `JetBrains/go-modern-guidelines`      | tag `v0.1.1`                   |
 | `checklist-design`            | `Checklist-Design/skills`             | `bfae71e`, 2026-10-30          |
 | `modern-web-guidance`         | `GoogleChrome/modern-web-guidance`    | `583b65a`, 2026-12-08          |
+| `socratic-tutor`              | `janestreet/agent_skills`             | `45a7e47`, 2026-11-30          |

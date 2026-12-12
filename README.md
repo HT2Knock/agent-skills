@@ -77,6 +77,12 @@ short.
 | `to-tickets`        | Splitting a spec or plan into ordered tickets.        |
 | `retro`             | A mistake should become a check, not a note.          |
 
+### Learning
+
+| Skill            | Use it when                                              |
+| ---------------- | -------------------------------------------------------- |
+| `socratic-tutor` | Learning a domain or a system by answering questions.    |
+
 ### Tools
 
 | Skill            | Use it when                                          |

@@ -93,11 +93,11 @@ Copyright (c) 2026 Jane Street Group, LLC. Source:
 
 `skills/socratic-tutor` is rewritten. The text is in Simplified Technical
 English. Lesson state moves from the chat to one topic file per subject, in a
-state root outside the repository under study. `drill` and `review` modes are
+notebook outside the repository under study. `drill` and `review` modes are
 added, the diagnostic marks untested subskills, the ASCII map becomes a
-Markdown table, and a source check, a review schedule, a session end,
-work-topic rules, and a data rule are added. The upstream skill has no
-template; `assets/topic.md` is new.
+Markdown table, and a source check, a review schedule, a session end, and
+work-topic rules are added. The upstream skill has no template;
+`assets/topic.md` and `references/work.md` are new.
 
 ## MIT License
 

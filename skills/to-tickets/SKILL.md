@@ -47,7 +47,7 @@ Iterate until the user approves.
 
 Pick the tracker by what the repository already uses:
 
-- **Jira.** Use the `atlassian-cli` skill. Create blockers first, then the tickets that depend on them, and add the links. Apply the project's ready label.
+- **Jira.** Use `atlassian-cli`. Create blockers first, then the tickets that depend on them, and add the links. Apply the project's ready label.
 - **GitHub.** Use `gh issue create`, blockers first. When the source is an issue, make each ticket a sub-issue.
 - **Local.** Write one file per ticket at `.scratch/<slug>/issues/NN-<slug>.md`, numbered in dependency order.
 

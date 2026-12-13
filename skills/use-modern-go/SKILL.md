@@ -8,7 +8,7 @@ metadata:
 
 # Modern Go Guidelines CLI
 
-Always write modern, idiomatic Go code. Use the Modern Go Guidelines CLI as the source of truth for modern Go idioms that may be newer than your knowledge cutoff.
+Use the Modern Go Guidelines CLI as the source of truth for Go idioms newer than your knowledge cutoff.
 
 Command:
 
@@ -34,7 +34,6 @@ Before editing Go code:
    sh "<skill-dir>/scripts/run-tool.sh" list --file-path path/to/file.go
    ```
 
-   On Windows, use the PowerShell wrapper with the same arguments.
 
    The CLI resolves the applicable Go version from go.mod, go.work, the local Go toolchain, or an explicit override.
 

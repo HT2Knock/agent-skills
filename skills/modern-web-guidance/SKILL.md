@@ -31,14 +31,6 @@ network access.
 4. Before concluding, check the implementation against the guide: correct
    pattern, fallback present where required, task fully done.
 
-## Scope
-
-- Trigger: writing or changing web UI code.
-- Review and audit tasks belong to `web-design-guidelines` and
-  `checklist-design`.
-- React rendering, hooks, and bundling rules belong to
-  `vercel-react-best-practices`.
-
 ## Browser support
 
 - Baseline widely available features need no fallback.

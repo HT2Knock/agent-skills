@@ -12,7 +12,7 @@ Drive one task to a finish condition, unattended.
 Settle four things, in writing, in the task repository. Do not start without them.
 
 1. **Finish condition.** One check that passes or fails: a test command, a predicate over the tree, a required diff of zero. "Work for four hours" is a duration, not a finish condition.
-2. **Isolation.** A fresh `git worktree`, so the run cannot collide with open work.
+2. **Isolation.** A fresh `git worktree` keeps the run off open work. When the run must land on a shared branch, record why in the plan before the first iteration.
 3. **Decision log.** A TSV at the run root, one row per iteration: time, phase, decision, reason, evidence, result. See the `show-me-your-work` skill.
 4. **Stop conditions.** The iteration cap and the wall-clock cap. At a cap, stop and write what blocked the run.
 

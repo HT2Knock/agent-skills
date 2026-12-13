@@ -20,7 +20,7 @@ Use what the user named: a commit, a branch, a tag, `main`. If none is named, as
 
 In this order:
 
-1. Issue references in the commit messages, fetched from the tracker. Use the `atlassian-cli` skill when the tracker is Jira.
+1. Issue references in the commit messages, fetched from the tracker. Use `atlassian-cli` when the tracker is Jira.
 2. A path the user passed.
 3. A spec file under `docs/`, `specs/`, or `.scratch/`.
 4. Ask the user. If there is no spec, the Spec axis reports this and the review continues on Standards only.

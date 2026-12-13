@@ -8,14 +8,14 @@ description: >-
 
 # browse
 
-`browse` drives the user's real browser. Every site they are signed into is
-already open to you. Agent tabs open in the background, in one collapsed group,
-and close when idle.
+`browse` drives the user's real browser. The agent uses the sessions the user
+has signed in. Agent tabs open in the background, in one collapsed group, and
+close when idle.
 
 ## Rules
 
 1. **Pass the tab on every call.** Name it when the task outlives one call:
-   `tabs({ action: "new", id: "pim", url })`. Work in tabs you opened or the
+   `tabs({ action: "new", id: "example", url })`. Work in tabs you opened or the
    user lent; `tabs` marks which are which.
 2. **Read, then act.** `snapshot` gives refs such as `e12`. Click and fill by
    ref. A guessed selector waits its full timeout on a control that was not
@@ -34,9 +34,9 @@ Open a page you trust with the user's logins. Ask first when you do not.
 ```js
 const { tab } = await tools.browse.tabs({
   action: "new",
-  id: "pim",
-  url: "https://adam.airrlabs.com",
-  group: "pim",
+  id: "example",
+  url: "https://example.com",
+  group: "example",
 });
 const outline = await tools.browse.snapshot({ tab });
 await tools.browse.click({ tab, ref: "e12" });

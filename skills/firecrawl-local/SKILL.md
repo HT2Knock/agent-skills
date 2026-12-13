@@ -9,7 +9,7 @@ description: >-
 
 # Firecrawl Local
 
-`~/.cargo/bin/firecrawl-local` scrapes one page, crawls a site, lists a site's
+`firecrawl-local` on `PATH` scrapes one page, crawls a site, lists a site's
 URLs, and turns a document into markdown. Chrome renders pages that need
 JavaScript. The main content is kept and the navigation is dropped.
 

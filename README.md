@@ -1,17 +1,18 @@
 # agent-skills
 
-One shared directory of skills for local coding agents. OpenCode reads
-`~/.agents/skills` by default, so every machine that clones this repo gets the
-same set.
+One shared source of skills for local coding agents. The clone is only the
+source: `mise skills sync` links each declared skill into the directories that
+agents read, so every machine gets the same set.
 
 ## Install
 
 ```bash
-git clone git@github.com:HT2Knock/agent-skills.git ~/.agents
+git clone git@github.com:HT2Knock/agent-skills.git ~/src/agent-skills
+mise skills sync
 ```
 
-The clone must land at `~/.agents`. OpenCode does not read skills from another
-path unless you configure it.
+Keep the clone outside `~/.agents`. mise owns the agent directories, and
+`prune = true` removes a link that is no longer declared.
 
 ## Layout
 

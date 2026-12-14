@@ -27,7 +27,7 @@ Options:
   --repo <path>      Repository to snapshot (default: current directory)
   --remote <name>    Remote to push to (default: origin)
   --target <spec>    Push to this target instead of --remote. Use an SSH spec
-                     such as knockon:/home/me/workspace/github.com/me/repo
+                     such as target-host:/home/me/workspace/github.com/me/repo
   --dry-run          Create the snapshot and print it; do not push
   --allow-large      Allow new files larger than 50 MiB
   --allow-secret     Allow paths that look like secrets

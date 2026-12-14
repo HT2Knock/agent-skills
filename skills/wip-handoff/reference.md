@@ -8,7 +8,7 @@ gives no conflict signal, and carries ignored files such as `.env` and
 that file:
 
 ```bash
-rsync -a --relative ./path/to/file knockon:/path/to/repo/
+rsync -a --relative ./path/to/file <target>:/path/to/repo/
 ```
 
 ## What the script does
@@ -33,9 +33,9 @@ untracked cache, and the fsmonitor extension, so the scan reuses them.
 | pim-ui | 1274 | 9 ms | 47 ms | 13 ms |
 | infrastructure | 253 | 6 ms | 18 ms | 10 ms |
 
-Full flow on `infrastructure`: snapshot about 90 ms, push to knockon about 0.7 s,
-push to GitHub about 3.2 s. Prefer the direct push to knockon for personal work:
-it is faster and it stays private.
+Full flow on `infrastructure`: snapshot about 90 ms, push to the target host
+about 0.7 s, push to GitHub about 3.2 s. Prefer the direct push for personal
+work: it is faster and it stays private.
 
 For a large repository, enable the index caches once:
 
@@ -47,9 +47,24 @@ git config --global core.fsmonitor true
 ## The detached launch
 
 `nohup setsid` separates the run from the ssh session, so ending the session or
-letting the Mac sleep does not kill it. `--auto` approves permissions, which
-headless runs need. The log at `/tmp/wip-<topic>.log` is the progress check:
-`ssh knockon 'wc -c /tmp/wip-<topic>.log'` should grow.
+letting the source host sleep does not kill it. `--auto` approves permissions,
+which headless runs need. The log at `/tmp/wip-<topic>.log` is the progress
+check: `ssh "$TARGET" 'wc -c /tmp/wip-<topic>.log'` should grow.
+
+## A repository with no remote
+
+The push needs a repository on the target. When the source has no remote, `git
+init --bare` on the target gives one, and every later step is unchanged:
+
+```bash
+ssh "$TARGET" 'git init --quiet --bare ~/wip/<repo>.git'
+~/.agents/skills/wip-handoff/scripts/push-wip.sh --repo <path> \
+  --target "$TARGET:~/wip/<repo>.git" <topic>
+ssh "$TARGET" 'git -C ~/wip/<repo>.git worktree add -b continue/<topic> \
+  /tmp/wip-<topic> refs/heads/wip/<topic>'
+```
+
+The snapshot is still a commit, so a later merge keeps the history.
 
 ## Failure modes
 
@@ -59,4 +74,5 @@ headless runs need. The log at `/tmp/wip-<topic>.log` is the progress check:
 - Non-fast-forward: the script forces `wip/<topic>` on purpose. The namespace is
   scratch.
 - Push rejected: check the remote name, or pass `--target`.
-- No clone on knockon: the pickup step clones it before the worktree.
+- No clone on the target: the pickup step clones it, or `git init --bare` gives
+  one to a repository with no remote.

@@ -1,6 +1,6 @@
 ---
 name: why
-description: "Answer why code works this way from the commits, pull requests, and issue record, with citations kept separate from inference. Use for design rationale, 'why did we pick Y', regressions, and postmortems. Use diagnosing-bugs for a runtime failure."
+description: "Answer why code works this way from the commits, pull requests, and issue record, with citations kept separate from inference. Use for design rationale, 'why did we pick Y', regressions, and postmortems. Use debug-loop for a runtime failure."
 metadata:
   source: cursor/plugins (pstack)
   version: "main 2026-11-22"
@@ -49,4 +49,4 @@ The decision, the tradeoff, the evidence, and the open questions. Keep it short.
 
 - Do not present the current code as the reason; it is the result.
 - Do not treat a commit subject as the discussion; open the pull request.
-- When the record is empty, say so. The safety question belongs to `blast-radius`, not here.
+- When the record is empty, say so. The safety question belongs to a separate impact review, not here.

@@ -29,5 +29,5 @@ For a rough number the user asked for, one run is enough. Still check questions 
 
 ## In this library
 
-- `blast-radius` decides what the change can break; this checklist decides whether the number is real.
-- `diagnosing-bugs` owns the loop that produces the number.
+- A consumer check decides what the change can break; this checklist decides whether the number is real.
+- `debug-loop` owns the loop that produces the number.

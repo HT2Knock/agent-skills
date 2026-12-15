@@ -1,6 +1,6 @@
 ---
 name: modern-web-guidance
-description: "Write-mode guidance for web UI, CSS, and client-side JavaScript. Use when building or changing HTML, CSS, components, forms, layouts, motion, dark mode, or page performance. For UI review use web-design-guidelines or checklist-design; for React rules use vercel-react-best-practices."
+description: "Write-mode guidance for web UI, CSS, and client-side JavaScript. Use when building or changing HTML, CSS, components, forms, layouts, motion, dark mode, or page performance. For UI review use web-design-guidelines or checklist-design."
 ---
 
 # Modern Web Guidance

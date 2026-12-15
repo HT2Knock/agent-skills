@@ -1,13 +1,14 @@
 ---
-name: firecrawl-local
+name: read-web
 description: >-
-  Read the web with Firecrawl Local. Use when a page comes back from webfetch
-  with navigation noise, when one docs site needs many pages at once, when the
-  task needs a site's URL list, or when a PDF or Office file must become
-  markdown. Fetches and cleans on this machine.
+  Convert a web page, JavaScript-rendered SPA, PDF, DOCX, or XLSX to clean
+  markdown, and crawl or map a docs site on this machine. Use when webfetch
+  returns navigation noise or blocked content, when a page needs only its main
+  content, when one docs site needs many pages at once, or when a local PDF or
+  Office file must become markdown.
 ---
 
-# Firecrawl Local
+# Read web content
 
 `firecrawl-local` scrapes one page, crawls a site, lists a site's URLs, and
 turns a document into markdown. Chrome renders pages that need JavaScript. The

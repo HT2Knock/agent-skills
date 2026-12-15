@@ -20,7 +20,7 @@ Each skill is one directory with a `SKILL.md`:
 
 ```text
 skills/
-  diagnosing-bugs/
+  debug-loop/
     SKILL.md
   technical-writing/
     SKILL.md
@@ -49,9 +49,7 @@ short.
 | `no-comments`               | Comments restate code, excuse a hack, or went stale.                |
 | `why`                       | Why the code is shaped this way, from commits and PRs.              |
 | `prototype`                 | One design question needs running code to settle it.                |
-| `fix-pr`                    | CI is red, the branch conflicts, or review comments need an answer. |
-| `diagnosing-bugs`           | Something is broken, failing, or slow.                              |
-| `blast-radius`              | A change may break code that the diff does not touch.               |
+| `debug-loop`                | Something is broken, failing, or slow.                              |
 | `codebase-design`           | Designing a module interface or finding a deeper seam.              |
 | `create-verification-skill` | A repo has no scripted way to prove behaviour.                      |
 
@@ -75,8 +73,6 @@ short.
 | `show-me-your-work` | Keeping a decision trail for long or unattended work. |
 | `grilling`          | Stress-testing a plan or a decision.                  |
 | `research`          | A question needs primary sources and a cited file.    |
-| `to-tickets`        | Splitting a spec or plan into ordered tickets.        |
-| `retro`             | A mistake should become a check, not a note.          |
 
 ### Learning
 
@@ -104,7 +100,6 @@ so a `diff` against upstream shows the drift.
 
 | Skill                         | Use it when                                                   |
 | ----------------------------- | ------------------------------------------------------------- |
-| `vercel-react-best-practices` | Writing or reviewing React and Next.js for performance.       |
 | `web-design-guidelines`       | Auditing UI against the Web Interface Guidelines.             |
 | `use-modern-go`               | Writing Go against the language version the module declares.  |
 | `fallow`                      | Auditing TypeScript/JavaScript for unused code and risk.      |

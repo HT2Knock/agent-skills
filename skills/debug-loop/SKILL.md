@@ -1,9 +1,13 @@
 ---
-name: diagnosing-bugs
-description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
+name: debug-loop
+description: >-
+  Debug a hard bug, failing test, crash, or performance regression by first
+  building a tight pass/fail reproduction loop, then testing hypotheses and
+  adding a regression test. Use when the user says debug, diagnose, broken,
+  failing, throwing, slow, or intermittent, or when the cause is not obvious.
 ---
 
-# Diagnosing Bugs
+# Debug loop
 
 A discipline for hard bugs. Skip phases only when explicitly justified.
 
@@ -142,4 +146,4 @@ Required before declaring done:
 - [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
 - [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)
 - [ ] The hypothesis that turned out correct is stated in the commit / PR message, so the next debugger learns
-- [ ] When the same mistake could return, the `retro` skill has turned it into a check
+- [ ] When the same mistake could return, a check now catches it

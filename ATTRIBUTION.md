@@ -24,8 +24,9 @@ phases of pstack's `figure-it-out`. `skills/catch-up` is adapted from pstack's
 `ketchup`. `skills/no-comments` adapts pstack's `no-comments` skill and its
 `comment-sicko` agent, and adds the ADR step, the issue step, and the ratchet.
 `skills/why` adapts pstack's `why`; `skills/debug-loop/BENCHMARKS.md`
-adapts the checklist from pstack's `benchmark-checklist`. Several other skills
-adapt pstack principles and structure.
+adapts the checklist from pstack's `benchmark-checklist`. `skills/retro` also
+carries the enforcement ladder of pstack's `correct`. Several other skills adapt
+pstack principles and structure.
 
 ## Matt Pocock skills — MIT
 
@@ -33,7 +34,7 @@ Copyright (c) 2026 Matt Pocock. Source: <https://github.com/mattpocock/skills>.
 
 Installed here: `handoff`, `grilling` (with the questionnaire section of
 `to-questionnaire`), `codebase-design`, `debug-loop`, `code-review`, `pr`,
-`writing-for-agents`, `research`, and `prototype`.
+`writing-for-agents`, `research`, `retro`, and `prototype`.
 
 `skills/pr` also adapts the `show-me` pull request template by Dex Horthy
 (Humanlayer, MIT), through `mattpocock/skills`.

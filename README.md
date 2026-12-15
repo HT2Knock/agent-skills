@@ -37,7 +37,8 @@ description: When to use this skill, in one or two sentences.
 
 The agent reads `name` and `description` when it decides which skill to load, so
 the description must name the trigger, not summarise the content. Keep both
-short.
+short. A skill that should load only when the user asks sets
+`metadata.opencode/autoinvoke: false`; the user loads it with `@skill-id`.
 
 ## Skills
 
@@ -73,6 +74,7 @@ short.
 | `show-me-your-work` | Keeping a decision trail for long or unattended work. |
 | `grilling`          | Stress-testing a plan or a decision.                  |
 | `research`          | A question needs primary sources and a cited file.    |
+| `retro`             | A mistake should become a check, not a note.          |
 
 ### Learning
 

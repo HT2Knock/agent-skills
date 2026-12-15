@@ -100,6 +100,7 @@ so a `diff` against upstream shows the drift.
 
 | Skill                         | Use it when                                                   |
 | ----------------------------- | ------------------------------------------------------------- |
+| `vercel-react-best-practices` | Writing or reviewing React and Next.js for performance.       |
 | `web-design-guidelines`       | Auditing UI against the Web Interface Guidelines.             |
 | `use-modern-go`               | Writing Go against the language version the module declares.  |
 | `fallow`                      | Auditing TypeScript/JavaScript for unused code and risk.      |

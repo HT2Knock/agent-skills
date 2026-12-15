@@ -45,8 +45,8 @@ The skill adds the ADR step, the issue step, and the ratchet.
 
 Source: <https://github.com/vercel-labs/agent-skills>.
 
-Installed here: `web-design-guidelines`, unmodified.
-`skills/web-design-guidelines/references/command.md` is the rule
+Installed here: `vercel-react-best-practices` and `web-design-guidelines`, both
+unmodified. `skills/web-design-guidelines/references/command.md` is the rule
 snapshot from <https://github.com/vercel-labs/web-interface-guidelines> at commit
 `434b7f9`, pinned by SHA-256 in that skill.
 
@@ -126,6 +126,7 @@ Installed on 2026-11-29; `modern-web-guidance` added 2026-12-08;
 
 | Skill                         | Upstream                              | Revision                       |
 | ----------------------------- | ------------------------------------- | ------------------------------ |
+| `vercel-react-best-practices` | `vercel-labs/agent-skills`            | `5a37a63`, 2026-11-20          |
 | `web-design-guidelines`       | `vercel-labs/agent-skills`            | `5a37a63`; rules `434b7f9`     |
 | `fallow`                      | `fallow-rs/fallow`                    | tag `v3.51.0`                  |
 | `use-modern-go`               | `JetBrains/go-modern-guidelines`      | tag `v0.1.1`                   |

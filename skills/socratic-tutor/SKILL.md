@@ -5,6 +5,7 @@ license: MIT
 metadata:
   source: https://github.com/janestreet/agent_skills
   revision: "45a7e47"
+  opencode/autoinvoke: false
 ---
 
 # Socratic tutor

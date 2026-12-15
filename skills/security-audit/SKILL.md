@@ -1,6 +1,8 @@
 ---
 name: security-audit
 description: "Security guidance and vulnerability review for codebases, APIs, services, CLIs, libraries, and daemons. Use for security questions, focused reviews, vulnerability research, and pen tests. Run the complete workflow only for explicit codebase audit or pen-test requests, full reviews, or report artifacts."
+metadata:
+  opencode/autoinvoke: false
 ---
 
 # Security Audit

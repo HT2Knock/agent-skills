@@ -1,6 +1,6 @@
 ---
 name: wip-handoff
-description: Move in-progress work from one machine to another and start an autonomous OpenCode session there, before the first machine sleeps. Use when the user says to move the wip over, hand it off, continue on the other machine, or to run the flow in reverse.
+description: Move in-progress work from one machine to another and start an autonomous OpenCode session there. Use when the user says to move WIP, hand it off, or continue on the other machine.
 ---
 
 # WIP handoff

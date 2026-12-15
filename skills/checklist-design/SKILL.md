@@ -1,6 +1,6 @@
 ---
 name: checklist-design
-description: "Design review of a rendered screen against Checklist Design's 138 checklists, as an item-by-item audit table with a fix list. Use when a screenshot, local build, or live page needs a critique or a completeness check — 'critique this', 'roast my landing page', 'what's missing on this screen', 'check this against the Data Table checklist'."
+description: "Design review of a rendered screen against Checklist Design's 138 checklists, as an item-by-item audit table with a fix list. Use for screenshots, local builds, or live pages that need critique or a completeness check."
 metadata:
   source: https://github.com/Checklist-Design/skills
   revision: "bfae71e"

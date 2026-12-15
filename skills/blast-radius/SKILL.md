@@ -1,6 +1,6 @@
 ---
 name: blast-radius
-description: "Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's safe because of by running real code instead of writing it up. Use for 'blast radius of X', 'what could this break', reviewing a small diff you don't trust, or a brief that asserts something about existing code ('make X public', 'X already handles Y') before you design against that assertion."
+description: "Find what a change can break elsewhere before shipping, and prove the safe assumption with real code. Use when asked what a change can break, for impact checks, small diffs you distrust, or a brief that asserts existing code behavior."
 ---
 
 # Blast radius

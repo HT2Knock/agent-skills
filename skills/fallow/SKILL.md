@@ -1,6 +1,6 @@
 ---
 name: fallow
-description: "TypeScript and JavaScript audit for unused code and dependencies, duplicates, circular dependencies, complexity hotspots, architecture boundaries, design-system drift, and changed-code risk. Use before a commit or PR, or when asked to find dead code or cleanup opportunities."
+description: "Audit TypeScript and JavaScript for unused code and dependencies, duplicates, circular dependencies, complexity hotspots, architecture boundaries, and design-system drift. Use before commit or PR, or when asked for dead-code cleanup."
 license: MIT
 metadata:
   source: https://github.com/fallow-rs/fallow

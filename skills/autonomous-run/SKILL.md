@@ -1,6 +1,6 @@
 ---
 name: autonomous-run
-description: "Drive one long task to a checkable finish condition with no human in the loop. Use when the user sleeps, drives, or is away and wants the work finished by the morning, and for any request that says 'run until done', 'keep going', or 'work on this overnight'. Not for a queue of independent changes — use a kanban board for that."
+description: "Drive one long task to a checkable finish condition with no human in the loop. Use when the user is away or asks to run until done, keep going, or work overnight. Not for a queue of independent changes."
 ---
 
 # Autonomous run

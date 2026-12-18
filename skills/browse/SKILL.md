@@ -26,10 +26,11 @@ close when idle.
    loading.
 4. **Keep secrets inside the page.** Act on a token or cookie there. A value you
    return enters the transcript.
-5. **Stop waiting on a blank or login page.** After two `wait_for` timeouts on
-   the same tab, inspect the page state (URL, title, `readyState`, visible
-   controls) and hand the tab to the user with `handoff`. Do not wait again on
-   the same page.
+5. **Stop waiting on a blank or login page.** When the page already shows a
+   sign-in form or login prompt, call `handoff` at once and do not call
+   `wait_for` on the form. On a blank or loading page, after two `wait_for`
+   timeouts on the same tab, inspect the page state (URL, title, `readyState`,
+   visible controls) and call `handoff`. Do not wait again on the same page.
 
 Open a page you trust with the user's logins. Ask first when you do not.
 

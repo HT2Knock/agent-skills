@@ -1,5 +1,5 @@
 ---
-name: read-web
+name: firecrawl-local
 description: >-
   Convert a web page, JavaScript-rendered SPA, PDF, DOCX, or XLSX to clean
   markdown, and crawl or map a docs site on this machine. Use when webfetch
@@ -8,7 +8,7 @@ description: >-
   Office file must become markdown.
 ---
 
-# Read web content
+# Firecrawl Local
 
 `firecrawl-local` scrapes one page, crawls a site, lists a site's URLs, and
 turns a document into markdown. Chrome renders pages that need JavaScript. The

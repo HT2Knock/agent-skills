@@ -1,6 +1,6 @@
 # Checklist Design — checklist index
 
-138 checklists, from https://www.checklist.design.
+138 checklists, from <https://www.checklist.design>.
 
 Find the checklist(s) matching the screen under review, then read the matching
 file in `references/checklists/` for its full items. The file name is given in

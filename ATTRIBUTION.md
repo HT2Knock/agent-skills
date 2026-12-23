@@ -46,10 +46,11 @@ The skill adds the ADR step, the issue step, and the ratchet.
 
 Source: <https://github.com/vercel-labs/agent-skills>.
 
-Installed here: `web-design-guidelines`, unmodified.
-`skills/web-design-guidelines/references/command.md` is the rule
-snapshot from <https://github.com/vercel-labs/web-interface-guidelines> at commit
-`434b7f9`, pinned by SHA-256 in that skill.
+The Web Interface Guidelines rule snapshot from
+<https://github.com/vercel-labs/web-interface-guidelines> at commit `434b7f9`
+is adapted in `skills/ui-design/references/interface-guidelines.md`. The merged
+skill adds focus management, target size, reflow, async state, and related
+code-level rules, and rewrites the review workflow.
 
 ## Fallow — MIT
 
@@ -69,22 +70,31 @@ repository.
 Copyright (c) 2026 Checklist Design. Source:
 <https://github.com/Checklist-Design/skills>.
 
-`skills/checklist-design` keeps the upstream corpus of 138 checklists and the
-audit rules. The skill is modified: Claude and Figma packaging is removed, the
-critique mode is merged into `SKILL.md`, the evidence step names a saved
-verification screenshot, and the audit closes with a fix list that names the
-owning route or component.
+`skills/ui-design/references/checklists/` keeps the upstream corpus of 138
+checklists. `skills/ui-design/references/design-review.md` merges the audit
+protocol and critique mode into the single `ui-design` skill: Claude and Figma
+packaging is removed, the evidence step names a saved verification screenshot,
+and the audit closes with a fix list that names the owning route or component.
 
 ## Modern Web Guidance — Apache-2.0 (code), CC-BY 4.0 (guides)
 
 Source: <https://github.com/GoogleChrome/modern-web-guidance>
 
-`skills/modern-web-guidance` adapts the upstream skill. `SKILL.md` is rewritten:
-the trigger is scoped to write-mode tasks, the attribution step is removed, and
-the workflow prefers the vendored subset over the CLI. `references/guides/`
-holds 38 unmodified upstream guide files (CC-BY 4.0). `references/index.md` is
-generated from the upstream catalog, and `scripts/update-guides.sh` re-syncs
-both from a pinned ref. The CC-BY 4.0 license text is at the source repository.
+`skills/ui-design/references/guides/` holds 38 unmodified upstream guide files
+(CC-BY 4.0). `skills/ui-design/references/platform-guidance.md` adapts the
+upstream workflow: the trigger is scoped to build tasks, the attribution step
+is removed, and the workflow prefers the vendored subset over the CLI.
+`skills/ui-design/references/guides/index.md` is generated from the upstream
+catalog, and `skills/ui-design/scripts/update-guides.sh` re-syncs both from a
+pinned ref. The CC-BY 4.0 license text is at the source repository.
+
+## Refactoring UI — book reference
+
+Source: *Refactoring UI* by Adam Wathan and Steve Schoger (2018).
+
+`skills/ui-design/references/design-principles.md` is an original checklist of
+visual design rules written for this repository from the book's principles. It
+does not reproduce text from the book.
 
 ## Jane Street socratic-tutor — MIT
 
@@ -123,13 +133,14 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ## Pinned revisions
 
 Installed on 2026-11-29; `modern-web-guidance` added 2026-12-08;
-`socratic-tutor` added 2026-12-12. Compare these when you check for updates.
+`socratic-tutor` added 2026-12-12; the UI skills merged into `ui-design` on
+2026-12-23. Compare these when you check for updates.
 
 | Skill                         | Upstream                              | Revision                       |
 | ----------------------------- | ------------------------------------- | ------------------------------ |
-| `web-design-guidelines`       | `vercel-labs/agent-skills`            | `5a37a63`; rules `434b7f9`     |
+| `ui-design` (interface rules) | `vercel-labs/web-interface-guidelines` | `434b7f9`                      |
 | `fallow`                      | `fallow-rs/fallow`                    | tag `v3.51.0`                  |
 | `use-modern-go`               | `JetBrains/go-modern-guidelines`      | tag `v0.1.1`                   |
-| `checklist-design`            | `Checklist-Design/skills`             | `bfae71e`, 2026-10-30          |
-| `modern-web-guidance`         | `GoogleChrome/modern-web-guidance`    | `583b65a`, 2026-12-08          |
+| `ui-design` (checklists)      | `Checklist-Design/skills`             | `bfae71e`, 2026-10-30          |
+| `ui-design` (platform guides) | `GoogleChrome/modern-web-guidance`    | `583b65a`, 2026-12-08          |
 | `socratic-tutor`              | `janestreet/agent_skills`             | `45a7e47`, 2026-11-30          |

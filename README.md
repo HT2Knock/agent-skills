@@ -54,6 +54,12 @@ short. A skill that should load only when the user asks sets
 | `codebase-design`           | Designing a module interface or finding a deeper seam.              |
 | `create-verification-skill` | A repo has no scripted way to prove behaviour.                      |
 
+### Design
+
+| Skill       | Use it when                                                          |
+| ----------- | -------------------------------------------------------------------- |
+| `ui-design` | Building, refining, or reviewing web UI, accessibility, and patterns. |
+
 ### Writing
 
 | Skill                | Use it when                                             |
@@ -100,12 +106,10 @@ In every copy the description is rewritten as the trigger pointer, harness-only
 frontmatter is removed, and `metadata.source` and `metadata.revision` are added,
 so a `diff` against upstream shows the drift.
 
-| Skill                         | Use it when                                                   |
-| ----------------------------- | ------------------------------------------------------------- |
-| `web-design-guidelines`       | Auditing UI against the Web Interface Guidelines.             |
-| `use-modern-go`               | Writing Go against the language version the module declares.  |
-| `fallow`                      | Auditing TypeScript/JavaScript for unused code and risk.      |
-| `checklist-design`            | Auditing a rendered screen against design checklists.         |
+| Skill            | Use it when                                                   |
+| ---------------- | ------------------------------------------------------------- |
+| `use-modern-go`  | Writing Go against the language version the module declares.  |
+| `fallow`         | Auditing TypeScript/JavaScript for unused code and risk.      |
 
 Work-only skills are not here. They live in the workspace that uses them, such
 as `~/work/airrlabs/adam/.agents/skills/`, which OpenCode reads for any session

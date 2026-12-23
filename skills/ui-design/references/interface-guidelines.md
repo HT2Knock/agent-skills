@@ -1,13 +1,12 @@
----
-description: Review UI code for Vercel Web Interface Guidelines compliance
-argument-hint: <file-or-pattern>
----
+# Interface guidelines
 
-# Web Interface Guidelines
+Code-level rules for HTML, CSS, and client-side UI. Apply them when writing or
+reviewing source. Use `references/design-principles.md` for visual craft and
+`references/design-review.md` for a rendered-screen audit.
 
-Review these files for compliance: $ARGUMENTS
-
-Read files, check against rules below. Output concise but comprehensive—sacrifice grammar for brevity. High signal-to-noise.
+Read the target files and check them against the rules below. Keep the output
+concise and comprehensive: state the issue and location, and skip explanation
+unless the fix is not obvious.
 
 ## Rules
 
@@ -25,6 +24,9 @@ Read files, check against rules below. Output concise but comprehensive—sacrif
 - `scroll-margin-top` on heading anchors
 - Meaningful media needs captions, transcripts, or descriptions as applicable
 - Media controls need keyboard support; decorative media needs assistive-tech hiding
+- No keyboard traps; every control is reachable and operable without a pointer
+- Restore focus after a dialog, menu, or overlay closes; move focus to the first error after a failed submit
+- Interactive targets are at least 24×24 CSS pixels; use 44×44 for frequent, touch-primary, or risky actions when space allows
 
 ### Focus States
 
@@ -42,11 +44,13 @@ Read files, check against rules below. Output concise but comprehensive—sacrif
 - Labels clickable (`htmlFor` or wrapping control)
 - Disable spellcheck on emails, codes, usernames (`spellCheck={false}`)
 - Checkboxes/radios: label + control share single hit target (no dead zones)
-- Submit button stays enabled until request starts; spinner during request
-- Errors inline next to fields; focus first error on submit
+- Submit button stays enabled until request starts; show busy state and prevent duplicate submit during the request
+- Errors inline next to fields; focus first error on submit; link the error with `aria-describedby` and set `aria-invalid`
+- Labels stay visible; a placeholder is an example, not a label
 - Placeholders end with `…` and show example pattern
 - `autocomplete="off"` on non-auth fields to avoid password manager triggers
 - Warn before navigation with unsaved changes (`beforeunload` or router guard)
+- Announce async status and errors with `aria-live` or `role="status"`; set `aria-busy` while loading
 
 ### Animation
 
@@ -114,6 +118,7 @@ Read files, check against rules below. Output concise but comprehensive—sacrif
 - Full-bleed layouts need `env(safe-area-inset-*)` for notches
 - Avoid unwanted scrollbars: `overflow-x-hidden` on containers, fix content overflow
 - Flex/grid over JS measurement for layout
+- Content reflows at 320 CSS pixels and survives 200% zoom without clipping or lost controls
 
 ### Dark Mode & Theming
 

@@ -75,6 +75,9 @@ checklists. `skills/ui-design/references/design-review.md` merges the audit
 protocol and critique mode into the single `ui-design` skill: Claude and Figma
 packaging is removed, the evidence step names a saved verification screenshot,
 and the audit closes with a fix list that names the owning route or component.
+The source-review walk in `skills/ui-design/SKILL.md` (mark every rule of
+`interface-guidelines.md` flagged, clear, or not applicable) applies the audit's
+one-row-per-item rule to the code-level rules.
 
 ## Modern Web Guidance — Apache-2.0 (code), CC-BY 4.0 (guides)
 
@@ -87,6 +90,15 @@ is removed, and the workflow prefers the vendored subset over the CLI.
 `skills/ui-design/references/guides/index.md` is generated from the upstream
 catalog, and `skills/ui-design/scripts/update-guides.sh` re-syncs both from a
 pinned ref. The CC-BY 4.0 license text is at the source repository.
+`skills/ui-design/scripts/scan-ui.py` is original code. Its scan-then-verify
+step (run a pattern scan, then keep or drop each hit) follows the upstream
+`legacy-scan` workflow; no upstream code is copied.
+
+## Impeccable — reference only
+
+Source: <https://github.com/pbakaus/impeccable> (Apache-2.0), compared at
+`dfc1d23`. Its `detect` step, a deterministic detector whose hits the agent
+then reviews, informed `scan-ui.py`. No Impeccable code or text is included.
 
 ## Refactoring UI — book reference
 

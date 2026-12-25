@@ -46,11 +46,20 @@ use it. Where it has no system, choose a small consistent one from the rules in
 
 1. Read `references/design-review.md` and choose audit against a matching
    checklist, or critique when no checklist fits or the request is narrow.
-2. Use `references/design-principles.md` for visual craft findings and
-   `references/interface-guidelines.md` for code-level accessibility, focus,
-   forms, motion, typography, content, and performance checks.
-3. Read `references/checklists/index.md` only to select a matching checklist.
-4. Keep the review read-only unless the user asks for changes. Report the
+2. Use `references/design-principles.md` for visual craft findings.
+3. When source is in scope, run
+   `python3 <skill-dir>/scripts/scan-ui.py <target files or dirs>` first. Open
+   each hit: keep it as a finding with `file:line`, or drop it with a reason.
+   Treat inventory sections as places to check, not as findings.
+4. Then walk `references/interface-guidelines.md` rule by rule against the
+   code. The scan covers only rules that a pattern can find. For each section
+   under "Rules", in order, search the target files for what each rule names
+   and give every rule one mark: flagged (with `file:line`), clear, or not
+   applicable. Put a coverage table in the report: one row per section, with
+   the flagged rules and their `file:line`, and the count of rules marked clear
+   and not applicable. Every flagged rule also becomes a finding.
+5. Read `references/checklists/index.md` only to select a matching checklist.
+6. Keep the review read-only unless the user asks for changes. Report the
    evidence you actually saw and any gap a screenshot would settle.
 
 ### Fix a specific issue
@@ -85,3 +94,4 @@ Before calling the UI work done:
 - `references/platform-guidance.md` — platform guides, fallback search, and
   legacy scans.
 - `references/guides/index.md` — 38 modern web platform guides.
+- `scripts/scan-ui.py` — candidate violations of pattern-checkable interface rules.

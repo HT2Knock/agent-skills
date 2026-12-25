@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""List candidate interface-guideline violations in UI source.
+
+Usage: scan-ui.py <file-or-dir> [...]
+
+Each detector names the rule in references/interface-guidelines.md that it
+checks. A hit is a candidate, not a finding: open the line, then keep it
+with file:line evidence or drop it with a reason. Inventory sections list
+places that a rule needs a human check for (live regions, fixed or sticky
+layers); they are not violations by themselves.
+"""
+
+import pathlib
+import re
+import sys
+
+SUFFIXES = {".tsx", ".jsx", ".ts", ".js", ".css", ".scss", ".html", ".vue", ".svelte"}
+SKIP_DIRS = {"node_modules", ".next", "dist", "build", "coverage", ".git"}
+MAX_HITS = 25
+
+LINE_RULES = [
+    ("transition-all", "Animation: Never `transition: all`", r"transition-all\b|transition:\s*all\b"),
+    ("outline-none", "Focus States: Never `outline-none` without focus replacement", r"outline-none|outline:\s*none"),
+    ("click-on-div", "Anti-patterns: <div>/<span> with click handlers", r"<(div|span)\b[^>]*\bonClick="),
+    ("on-paste-block", "Forms: Never block paste", r"onPaste="),
+    ("zoom-disabled", "Anti-patterns: user-scalable=no or maximum-scale=1", r"user-scalable\s*=\s*no|maximum-scale\s*=\s*1\b"),
+    ("three-dots", "Typography: `…` not `...` in UI copy", r"[\"'>][^\"'<>{}]*\w\.\.\.[\"'<]"),
+    ("autofocus", "Touch & Interaction: `autoFocus` sparingly", r"\bautoFocus\b|\bautofocus\b"),
+    ("break-all", "Content Handling: long content uses `break-words`, not mid-word breaks", r"break-all|word-break:\s*break-all"),
+    ("img-no-size", "Images: <img> needs width and height", r"<img\b(?![^>]*\bwidth=)[^>]*>?"),
+    ("hardcoded-date", "Locale & i18n: use Intl.DateTimeFormat", r"toLocaleDateString\(\)|format\([^)]*['\"](dd|DD|MM|yyyy|YYYY)[/\-.]"),
+]
+
+ID_EXPR = re.compile(r"\{[^{}]*\b\w*(Id|ID|_id|Sku|sku|SKU|Code|code|tracking\w*|Tracking\w*|awb|AWB)\b[^{}]*\}")
+MONO = re.compile(r"font-mono|<code\b|<kbd\b")
+SCROLL = re.compile(r"overflow-(y-)?auto|overflow-(y-)?scroll|overflow(-y)?:\s*(auto|scroll)")
+OVERLAY_FILE = re.compile(r"dialog|modal|sheet|drawer|panel|popover|overlay", re.I)
+OVERLAY_TEXT = re.compile(r"DialogContent|SheetContent|DrawerContent|<dialog\b|role=\"dialog\"|aria-modal")
+LIVE = re.compile(r"role=\"(alert|status|log)\"|aria-live=")
+FIXED = re.compile(r"\b(fixed|sticky)\b[^\"']*\b(bottom|top|inset)-|position:\s*(fixed|sticky)")
+
+
+def files_of(paths):
+    for raw in paths:
+        path = pathlib.Path(raw)
+        if path.is_file():
+            yield path
+            continue
+        for item in sorted(path.rglob("*")):
+            if item.is_file() and item.suffix in SUFFIXES and not (SKIP_DIRS & set(item.parts)):
+                yield item
+
+
+def report(title, rule, hits):
+    if not hits:
+        return
+    print(f"\n## {title}\nrule: {rule}")
+    for hit in hits[:MAX_HITS]:
+        print(hit)
+    if len(hits) > MAX_HITS:
+        print(f"... {len(hits) - MAX_HITS} more")
+
+
+def main():
+    if len(sys.argv) < 2:
+        raise SystemExit(__doc__)
+    line_hits = {rule_id: [] for rule_id, _, _ in LINE_RULES}
+    compiled = [(rule_id, re.compile(pattern)) for rule_id, _, pattern in LINE_RULES]
+    translate_hits, overscroll_hits, live_hits, fixed_hits = [], [], [], []
+    for path in files_of(sys.argv[1:]):
+        text = path.read_text(errors="replace")
+        lines = text.splitlines()
+        for number, line in enumerate(lines, 1):
+            where = f"{path}:{number}: {line.strip()[:160]}"
+            for rule_id, rx in compiled:
+                if rule_id == "outline-none" and re.search(r"focus(-visible)?:(ring|outline-|border|shadow)", line):
+                    continue
+                if rx.search(line):
+                    line_hits[rule_id].append(where)
+            if (ID_EXPR.search(line) or MONO.search(line)) and "translate=" not in line and path.suffix in {".tsx", ".jsx", ".html", ".vue", ".svelte"}:
+                if re.search(r">\s*\{|\{[^}]*\}\s*<|font-mono|<code|<kbd", line):
+                    translate_hits.append(where)
+            if LIVE.search(line):
+                live_hits.append(where)
+            if FIXED.search(line):
+                fixed_hits.append(where)
+        overlay = OVERLAY_FILE.search(path.name) or OVERLAY_TEXT.search(text)
+        if overlay and "overscroll" not in text:
+            for number, line in enumerate(lines, 1):
+                if SCROLL.search(line):
+                    overscroll_hits.append(f"{path}:{number}: {line.strip()[:160]}")
+
+    for rule_id, rule, _ in LINE_RULES:
+        report(rule_id, rule, line_hits[rule_id])
+    report(
+        "identifier-no-translate",
+        "Locale & i18n: identifiers and code tokens need translate=\"no\" (check each: IDs, SKUs, codes, tracking numbers)",
+        translate_hits,
+    )
+    report(
+        "overlay-scroll-no-overscroll",
+        "Touch & Interaction: overscroll-behavior: contain in modals/drawers/sheets (scroll container in an overlay file with no overscroll rule)",
+        overscroll_hits,
+    )
+    report(
+        "inventory-live-regions",
+        "Accessibility/Forms: one live announcement per event; check that the same message is not in two live regions",
+        live_hits,
+    )
+    report(
+        "inventory-fixed-layers",
+        "Focus States: fixed/sticky layers must not cover focused elements or content; check padding below them at phone width",
+        fixed_hits,
+    )
+
+
+if __name__ == "__main__":
+    main()

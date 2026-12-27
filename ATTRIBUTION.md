@@ -154,5 +154,5 @@ Installed on 2026-11-29; `modern-web-guidance` added 2026-12-08;
 | `fallow`                      | `fallow-rs/fallow`                    | tag `v3.51.0`                  |
 | `use-modern-go`               | `JetBrains/go-modern-guidelines`      | tag `v0.1.1`                   |
 | `ui-design` (checklists)      | `Checklist-Design/skills`             | `bfae71e`, 2026-10-30          |
-| `ui-design` (platform guides) | `GoogleChrome/modern-web-guidance`    | `583b65a`, 2026-12-08          |
+| `ui-design` (platform guides) | `GoogleChrome/modern-web-guidance`    | `f86bda7`, 2026-12-14          |
 | `socratic-tutor`              | `janestreet/agent_skills`             | `45a7e47`, 2026-11-30          |

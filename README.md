@@ -92,8 +92,6 @@ short. A skill that should load only when the user asks sets
 
 | Skill            | Use it when                                          |
 | ---------------- | ---------------------------------------------------- |
-| `rex`            | Driving Rex sessions, tabs, and terminal output.     |
-| `security-audit` | Reviewing code or a service for security problems.   |
 
 ### Vendor skills
 

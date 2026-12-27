@@ -33,9 +33,16 @@ and components. Where it has none, choose a small, consistent system up front.
     for every component.
 - **Give the product a direction.** Density, type choice, color temperature,
   corner shape, and image treatment should fit the product and audience.
-  Avoid default visual markers that come from a template rather than the
-  product: the same purple gradient, glass panels, pill shapes everywhere,
-  oversized shadows, and decorative labels.
+  Remove template markers that come from a generator rather than the
+  product: purple gradients, glows and glowing text, glass panels, pills
+  everywhere, oversized shadows, colored left-border strips on rows and cards,
+  small uppercase eyebrow labels above headings, sparkle icons on AI actions,
+  colored icon tiles with no meaning, a row of three feature cards, a fake
+  dashboard in the hero, and scroll-reveal animations.
+- **Keep the system closed.** Use only the project's tokens for color, type,
+  spacing, radius, and shadow. When a value is missing, add one token with a
+  role name; do not write a raw value. Run the project's token lint if it has
+  one.
 
 ## 2. Hierarchy
 
@@ -100,13 +107,14 @@ and components. Where it has none, choose a small, consistent system up front.
   text. Buttons and inputs share a sensible height family. Avoid one-off
   sizes that fight the scale; if two elements look almost the same size, make
   them clearly the same or clearly different.
-- **Keep targets comfortable.** Interactive targets must be at least 24×24
-  CSS pixels. Use 44×44 or larger for frequent, touch-primary, or risky
-  actions when space allows. Do not make the user aim at a tiny icon.
+- **Keep targets comfortable.** Size rules are in
+  `references/interface-guidelines.md`; give small icons a larger hit area.
 
 ## 4. Typography
 
-- **Keep the type scale small.** Use five to seven sizes with clear steps. A
+- **Keep the type scale small.** Product UI often needs three or four sizes;
+  a marketing page five to seven. Use medium as the default heading weight and
+  semibold as the maximum. A
   screen that uses every size between 12px and 48px has no hierarchy. Use
   weight and color to create rank within the scale.
 - **Limit typefaces and weights.** One or two typefaces and a few weights are
@@ -217,8 +225,8 @@ and components. Where it has none, choose a small, consistent system up front.
 - **Empty states give direction.** Explain what is empty and offer the next
   action. Hide controls such as filters, tabs, or bulk actions that cannot do
   anything yet. Remove onboarding checklists once they are complete.
-- **Loading states preserve the layout.** Use a skeleton or placeholder close
-  to the final content shape, or a clear progress indicator for an action.
+- **Loading states preserve the layout.** Use one skeleton that has the final
+  content shape (rows for a list, not cards), or a clear progress indicator for an action.
   Avoid a blank flash and avoid shifting content after load. Never show success
   before the operation confirms.
 - **Errors are specific and recoverable.** Put field errors inline beside the
@@ -235,7 +243,10 @@ and components. Where it has none, choose a small, consistent system up front.
   dialogs.
 - **Remove clutter before adding decoration.** Delete redundant labels,
   borders, separators, badges, and explanatory text that do not help a user
-  decide or act. Add personality in one place, such as a type choice, accent
+  decide or act: helper text that repeats a label, greeting banners, summary
+  cards nobody acts on, and borders nested inside a card. A stat card shows one
+  number and a short label; details go in a tooltip or the detail view. After
+  the first pass, critique the screen again and delete more. Add personality in one place, such as a type choice, accent
   color, illustration, or background treatment, and keep supporting elements
   quiet.
 - **Motion answers an action.** Use motion to show opening, closing, moving,

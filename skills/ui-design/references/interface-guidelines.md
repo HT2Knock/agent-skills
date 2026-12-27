@@ -1,12 +1,7 @@
 # Interface guidelines
 
 Code-level rules for HTML, CSS, and client-side UI. Apply them when writing or
-reviewing source. Use `references/design-principles.md` for visual craft and
-`references/design-review.md` for a rendered-screen audit.
-
-Read the target files and check them against the rules below. Keep the output
-concise and comprehensive: state the issue and location, and skip explanation
-unless the fix is not obvious.
+reviewing source.
 
 ## Rules
 
@@ -27,6 +22,8 @@ unless the fix is not obvious.
 - No keyboard traps; every control is reachable and operable without a pointer
 - Restore focus after a dialog, menu, or overlay closes; move focus to the first error after a failed submit
 - Interactive targets are at least 24×24 CSS pixels; use 44×44 for frequent, touch-primary, or risky actions when space allows
+- Zoom stays enabled: no `user-scalable=no` or `maximum-scale=1`
+- Every `<dd>` has its `<dt>`; use an `sr-only` term when the label is visual only
 
 ### Focus States
 
@@ -44,6 +41,7 @@ unless the fix is not obvious.
 - Labels clickable (`htmlFor` or wrapping control)
 - Disable spellcheck on emails, codes, usernames (`spellCheck={false}`)
 - Checkboxes/radios: label + control share single hit target (no dead zones)
+- Settings of the same kind use the same control (all switches, not a mix of switch, checkbox, and select)
 - Submit button stays enabled until request starts; show busy state and prevent duplicate submit during the request
 - Errors inline next to fields; focus first error on submit; link the error with `aria-describedby` and set `aria-invalid`
 - Labels stay visible; a placeholder is an example, not a label
@@ -72,11 +70,25 @@ unless the fix is not obvious.
 - `font-variant-numeric: tabular-nums` for number columns/comparisons
 - Use `text-wrap: balance` or `text-pretty` on headings (prevents widows)
 
-### Content Handling
+### Content & Layout from Source
 
-- Text containers handle long content: `truncate`, `line-clamp-*`, or `break-words`
-- Flex children need `min-w-0` to allow text truncation
-- Handle empty states—don't render broken UI for empty strings/arrays
+Without a render, read the layout from class names and styles. For each table,
+list, card, and flex row, ask what the longest real value does at the narrowest
+supported width.
+
+- Text containers bound long content: `truncate` + `title` for one line, `line-clamp-*` + `title` for several lines; `break-words` alone gives rows of any height
+- `break-words` for prose; `break-all` only for identifiers with no spaces (IDs, hashes, URLs)
+- Flex and grid children that hold text need `min-w-0`; chips and badges that hold long values need `max-w-full`
+- Tables with several text columns: `table-fixed` with set column widths (`<colgroup>` or a width per header), so one long cell cannot squeeze the others
+- Column widths fit typical real values: a narrow fixed width on a name or description column wraps every row; use `min-w-*`, not `max-w-*`, on headers whose labels must stay readable
+- Numbers with units, dates, amounts, status badges, and row actions use `whitespace-nowrap`
+- Rows of badges, chips, or tags sit in a `flex flex-wrap gap-*` container, not inline elements with margins
+- A list that can grow without limit inside a card, panel, or cell has a height cap with scroll (`max-h-*` + `overflow-y-auto`), pagination, or "show more"
+- Horizontal scroll areas show an edge cue (shadow, fade) only when more content exists in that direction
+- Status color follows the value: alert colors only when the value is an alert; zero, empty, and normal values use the neutral color
+- Badges, live dots, and pulse animations mark exceptions or real live state; normal rows carry none
+- Pages in one section share the same content max-width and horizontal padding
+- Empty or unavailable data says so ("Not available", "No results"); no broken UI, blank cell, or bare dash with no meaning
 - User-generated content: anticipate short, average, and very long inputs
 
 ### Images
@@ -84,6 +96,7 @@ unless the fix is not obvious.
 - `<img>` needs explicit `width` and `height` (prevents CLS)
 - Below-fold images: `loading="lazy"`
 - Above-fold critical images: `priority` or `fetchpriority="high"`
+- Icons come from the project's one icon set; no emoji as icons
 
 ### Performance
 
@@ -102,6 +115,7 @@ unless the fix is not obvious.
 - Links use `<a>`/`<Link>` (Cmd/Ctrl+click, middle-click support)
 - Deep-link all stateful UI (if uses `useState`, consider URL sync via nuqs or similar)
 - Destructive actions need confirmation modal or undo window—never immediate
+- A dialog does not open another dialog; put the sub-step inline in the same dialog (a destructive confirm is the one exception)
 
 ### Touch & Interaction
 
@@ -130,6 +144,7 @@ unless the fix is not obvious.
 
 - Dates/times: use `Intl.DateTimeFormat` not hardcoded formats
 - Numbers/currency: use `Intl.NumberFormat` not hardcoded formats
+- One date format and one number/currency format per screen, from one shared formatter
 - Detect language via `Accept-Language` / `navigator.languages`, not IP
 - Brand names, code tokens, identifiers: wrap with `translate="no"` to prevent garbled auto-translation
 
@@ -143,6 +158,7 @@ unless the fix is not obvious.
 
 - Buttons/links need `hover:` state (visual feedback)
 - Interactive states increase contrast: hover/active/focus more prominent than rest
+- A row that opens a detail is one link target with a row hover state, not a small "View" button repeated per row
 
 ### Content & Copy
 
@@ -150,47 +166,32 @@ unless the fix is not obvious.
 - Title Case for headings/buttons (Chicago style)
 - Numerals for counts: "8 deployments" not "eight"
 - Specific button labels: "Save API Key" not "Continue"
-- Error messages include fix/next step, not just problem
+- Error messages say what failed ("Unable to save view") and the fix or next step
+- Labels name the thing literally ("Files", "Backups"); no slogans or filler verbs (seamlessly, unlock, supercharge, elevate)
+- Shown metrics and names come from data; no placeholder stats or sample people in shipped UI
 - Second person; avoid first person
 - `&` over "and" where space-constrained
 
-### Anti-patterns (flag these)
+## Output
 
-- `user-scalable=no` or `maximum-scale=1` disabling zoom
-- `onPaste` with `preventDefault`
-- `transition: all`
-- `outline-none` without focus-visible replacement
-- Inline `onClick` navigation without `<a>`
-- `<div>` or `<span>` with click handlers (should be `<button>`)
-- Images without dimensions
-- Large arrays `.map()` without virtualization
-- Form inputs without labels
-- Icon buttons without `aria-label`
-- Hardcoded date/number formats (use `Intl.*`)
-- `autoFocus` without clear justification
-- Animated GIF when compressed video is suitable
-- Gesture-only action without tap/click and keyboard alternative
-
-## Output Format
-
-Group by file. Use `file:line` format (VS Code clickable). Terse findings.
+1. Findings, grouped by file, one line each: `file:line - issue → fix`. Give
+   the exact line of the class or element, not the line of the component.
+2. A coverage table, one row per section under "Rules": the flagged rules with
+   their `file:line`, and the count of rules marked clear and not applicable.
 
 ```text
 ## src/Button.tsx
 
 src/Button.tsx:42 - icon button missing aria-label
-src/Button.tsx:18 - input lacks label
-src/Button.tsx:55 - animation missing prefers-reduced-motion
 src/Button.tsx:67 - transition: all → list properties
 
 ## src/Modal.tsx
 
-src/Modal.tsx:12 - missing overscroll-behavior: contain
-src/Modal.tsx:34 - "..." → "…"
+src/Modal.tsx:12 - scroll area missing overscroll-behavior: contain
 
-## src/Card.tsx
-
-✓ pass
+| Section | Flagged | Clear | N/A |
+| --- | --- | --- | --- |
+| Accessibility | icon button name (Button.tsx:42) | 12 | 3 |
 ```
 
-State issue + location. Skip explanation unless fix non-obvious. No preamble.
+State the issue and location. Explain only a fix that is not obvious.

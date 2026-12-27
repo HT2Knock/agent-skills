@@ -108,6 +108,33 @@ Source: *Refactoring UI* by Adam Wathan and Steve Schoger (2018).
 visual design rules written for this repository from the book's principles. It
 does not reproduce text from the book.
 
+## UI tips on X — reference only
+
+Read 2026-12-27. Rules in `skills/ui-design` that come from these posts are
+paraphrased; no post text or image is included. Tips that only state a taste
+(one icon pack, no serif, no bold, no middle dots) or a process were not used.
+
+- gokhan (@gkurttech), "How to unslop your UI", parts 1-3:
+  <https://x.com/gkurttech/status/2136014514784989589>,
+  <https://x.com/gkurttech/status/2136422260567314558>,
+  <https://x.com/gkurttech/status/2137095387035128179>. Used: no colored
+  left borders, delete repeated helper text, no nested dialogs, literal
+  labels, critique then delete more, badges for exceptions, one skeleton in
+  the final shape, full-row click targets with hover, no glows or gradients,
+  no emoji as icons, no fake live dots, no eyebrow labels, fewer type sizes,
+  real numbers only, one control per job, no sparkle icons, one date and
+  number format, color only for meaning, one primary button, no filler
+  words, fewer nested borders, same page width across a section.
+- Hewar (@hewarsaber): <https://x.com/hewarsaber/status/2135501716111954270>
+  ("Unable to" error copy), <https://x.com/hewarsaber/status/2133954730334335445>
+  and <https://x.com/hewarsaber/status/2134376812696252793> (template markers,
+  pulse icons, scroll reveal, fake hero dashboard, placeholder people),
+  <https://x.com/hewarsaber/status/2133868564612329614> (one number per stat
+  card, semibold as the maximum weight),
+  <https://x.com/hewarsaber/status/2130744077691846889> and
+  <https://x.com/hewarsaber/status/2131082481931583498> (closed token
+  system, token lint).
+
 ## Jane Street socratic-tutor — MIT
 
 Copyright (c) 2026 Jane Street Group, LLC. Source:

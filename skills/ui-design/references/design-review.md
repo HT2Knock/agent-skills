@@ -17,10 +17,8 @@ word:
 >
 > No checklist covers a sync monitor closely, so here is a general critique.
 
-Source-code rules — labels, keyboard handlers, focus states, semantic HTML,
-and performance — belong to `references/interface-guidelines.md`. Visual craft
-rules belong to `references/design-principles.md`. This file judges the
-rendered screen.
+This file judges the rendered screen. Source-code rules belong to the source
+review in `SKILL.md`.
 
 ## Evidence
 
@@ -207,18 +205,9 @@ matching checklist to back up a point you already had; do not invent a point
 because an item exists. Cite an item in plain words when it reads naturally,
 and link its page. Two grounded references beat one per point.
 
-Check these, and keep the ones that apply:
-
-- purpose and task clarity
-- structure and information architecture
-- visual hierarchy
-- layout and spacing
-- type and readability
-- colour and emphasis
-- accessibility
-- affordance and predictability
-- content quality
-- polish
+Walk the "Review pass" in `references/design-principles.md`, in its order, and
+keep the points that apply. Add purpose and task clarity, affordance, and
+content quality where they matter.
 
 If nothing matched, critique without citations and do not mention the gap
 beyond the opening line.
@@ -233,8 +222,8 @@ beyond the opening line.
 - Treat placeholder text and obviously unstyled controls as work in progress,
   not as flaws.
 - When the person already explained a deliberate choice, do not raise it again.
-- Stay on the screen. Code quality and performance stay in
-  `references/interface-guidelines.md`.
+- Stay on the screen. Code quality and performance belong to the source
+  review.
 
 ## Tone
 

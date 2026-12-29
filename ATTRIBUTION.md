@@ -148,6 +148,15 @@ were not used.
   <https://x.com/hewarsaber/status/2131082481931583498> (closed token
   system, token lint).
 
+## deslop-ui — reference only (MIT)
+
+Source: <https://github.com/gwevans/skills> (`skills/deslop-ui`,
+<https://github.com/gwevans/skills/blob/main/skills/deslop-ui/SKILL.md>),
+copyright Grant Evans. Checked 2026-12-29 after @gkurttech pointed to it as a
+skill for the "How to unslop your UI" rules. Rules in `skills/ui-design` that
+follow it are paraphrased; no text is copied. Taste and product-specific tips
+(logos in place of names, page tint, promotional exceptions) were not used.
+
 ## Jane Street socratic-tutor — MIT
 
 Copyright (c) 2026 Jane Street Group, LLC. Source:

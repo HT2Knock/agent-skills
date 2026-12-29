@@ -45,6 +45,7 @@ reviewing source.
 - Submit button stays enabled until request starts; show busy state and prevent duplicate submit during the request
 - Errors inline next to fields; focus first error on submit; link the error with `aria-describedby` and set `aria-invalid`
 - Labels stay visible; a placeholder is an example, not a label
+- One label per input; add no sublabel except an error
 - Placeholders end with `…` and show example pattern
 - `autocomplete="off"` on non-auth fields to avoid password manager triggers
 - Warn before navigation with unsaved changes (`beforeunload` or router guard)
@@ -70,6 +71,8 @@ reviewing source.
 - Loading states end with `…`: `"Loading…"`, `"Saving…"`
 - `font-variant-numeric: tabular-nums` and right alignment for number columns/comparisons
 - Use `text-wrap: balance` or `text-pretty` on headings (prevents widows)
+- Monospace only for literal machine text (code, commands, IDs); menus use the body font
+- Join words with layout and spacing, not `·` or `|` separator characters
 
 ### Content & Layout from Source
 
@@ -136,6 +139,8 @@ supported width.
 - Content reflows at 320 CSS pixels and survives 200% zoom without clipping or lost controls
 - Nested rounded boxes keep corners concentric: inner radius = outer radius − padding (square when padding > radius)
 - No grid or graph-paper backgrounds behind content; do not draw repeating-line background patterns
+- Use the project's shared page container; add no extra max-width to text inside it
+- Keep inner list scrollbars quiet: `scrollbar-width: thin`, `scrollbar-gutter: stable`
 
 ### Dark Mode & Theming
 
@@ -161,7 +166,7 @@ supported width.
 
 - Buttons/links need `hover:` state (visual feedback)
 - Interactive states increase contrast: hover/active/focus more prominent than rest
-- A row that opens a detail is one link target with a row hover state, not a small "View" button repeated per row
+- A row that opens a detail is one link target with a visible cue before hover and a row hover state, not a small "View" button repeated per row
 
 ### Content & Copy
 
@@ -171,7 +176,8 @@ supported width.
 - Specific button labels: "Save API Key" not "Continue"; no decorative `→` glyphs on buttons (chevrons stay on disclosure and navigation rows, external-link marks on external links)
 - Error messages name the real cause and the matching action ("Your card expired in November" + "Change card"); no "Something went wrong", "Oops", or "Try again later"
 - No success toast when the control already shows the new state; use a toast only for async or background results and undo
-- Labels name the thing literally ("Files", "Backups") in the user's domain words, not internal names or codes; no slogans or filler verbs (seamlessly, unlock, supercharge, elevate)
+- Labels name the thing literally ("Files", "Backups") in the user's domain words, not internal names or codes; no slogans, "X, not Y" phrasing, or filler verbs (seamlessly, unlock, supercharge, elevate)
+- Show each fact once per page; put secondary explanations in a tooltip or detail view
 - Numbers only for a real order: process steps, ranked lists, quantities; no 01/02/03 markers on unordered feature lists
 - Same term, case, and shared component for the same control on every screen
 - Shown metrics and names come from data; no placeholder stats or sample people in shipped UI

@@ -1,6 +1,6 @@
 ---
 name: ui-design
-description: "Build, fix, or review web UI: hierarchy, layout, typography, color, depth, images, states, accessibility, forms, motion, responsive behavior, and performance. Use for a page, component, HTML, or CSS; a screenshot, mockup, or URL design review; a checklist audit or critique; a visual complaint; or Refactoring UI rules."
+description: "Build, fix, or review web UI: hierarchy, layout, typography, color, depth, images, states, accessibility, forms, motion, responsive behavior, and performance. Use for a page, component, HTML, or CSS; a screenshot, mockup, or URL design review; a checklist audit or critique; a visual complaint; or a UI that looks generic, templated, cluttered, or AI-generated, or asks to unslop it."
 ---
 
 # UI design

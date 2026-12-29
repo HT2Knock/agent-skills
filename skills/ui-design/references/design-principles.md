@@ -15,6 +15,8 @@ and components. Where it has none, choose a small, consistent system up front.
 - **Start with the real content.** Design the main feature and its actual
   labels, data, and actions before the shell, navigation, or decorative
   header. The layout follows the information, not the other way around.
+- **Compare structure before styling.** For a large redesign, sketch two or
+  three structurally different layouts and choose one before coding.
 - **Choose hierarchy before style.** Rank content as primary, secondary, and
   tertiary. Decide the one primary action for the screen. Then choose how the
   ranking becomes visible.
@@ -85,17 +87,20 @@ and components. Where it has none, choose a small, consistent system up front.
 - **Space communicates grouping.** Items that belong together sit closer than
   items in separate groups. Space around a group is larger than space inside
   it. A label sits closer to its field than to the next field. A section title
-  sits closer to the content it introduces than to the previous section.
+  sits closer to the content it introduces than to the previous section. Put
+  each control beside the content it changes.
 - **Start with more whitespace than feels natural.** Add space until the layout
   feels open, then remove only what is clearly too much. Use whitespace to
   separate sections before adding a border, divider, or card.
 - **Use containers only when they do work.** A card is for grouping,
   containment, or interaction. Do not wrap every section in a card or add a
   border when spacing already separates the groups.
-- **Constrain reading width.** Body text reads best at about 45–75 characters
-  per line, roughly 20–35em. Use a maximum width for prose and forms. A
-  dashboard may use the full viewport, but a settings form or empty-state
-  message does not need to.
+- **Use one page container.** Reuse the project's shared page container and
+  put padding on the parent rather than on each child. Use the available width
+  for tables and controls before truncating or wrapping. Constrain reading
+  width for prose and forms: body text reads best at about 45–75 characters per
+  line, roughly 20–35em. A dashboard may use the full viewport, but a settings
+  form or empty-state message does not need to.
 - **Let content choose breakpoints.** Add a breakpoint where the content stops
   fitting or stops making sense, not from a fixed device list. Check a narrow
   mobile width, a wider tablet width, and desktop. Keep reading order and
@@ -217,6 +222,8 @@ and components. Where it has none, choose a small, consistent system up front.
 - **Treat user images as variable input.** Use a consistent frame, crop, and
   fallback for any aspect ratio. Show initials or a neutral placeholder for a
   missing avatar, and a clear error or retry for a failed image.
+- **Draw charts as data.** Use straight lines and square marks, and always show
+  isolated data points.
 - **Use one icon family.** Keep stroke width, fill style, size, and alignment
   consistent with the adjacent text. Decorative icons are hidden from
   assistive technology; icon-only controls need an accessible name. Do not mix
@@ -232,8 +239,11 @@ and components. Where it has none, choose a small, consistent system up front.
   busy, error, success, partial or offline, disabled, selected, hover,
   focus-visible, active, and long content.
 - **Empty states give direction.** Explain what is empty and offer the next
-  action. Hide controls such as filters, tabs, or bulk actions that cannot do
-  anything yet. Remove onboarding checklists once they are complete.
+  action. Hide sections that do not apply and controls such as filters, tabs,
+  or bulk actions that cannot do anything yet. Remove onboarding checklists
+  once they are complete.
+- **Keep layout stable across states.** Reserve space for loading, hover, and
+  selected states. Keep font weight unchanged on selection.
 - **Loading states preserve the layout.** Use one skeleton that has the final
   content shape (rows for a list, not cards), or a clear progress indicator for
   an action. Avoid a blank flash and avoid shifting content after load. Never
@@ -250,6 +260,8 @@ and components. Where it has none, choose a small, consistent system up front.
   navigation. Use checkboxes for independent choices, radios for a few
   exclusive choices, selects for longer exclusive lists, and switches for
   immediate settings. Do not use a control just because it looks more modern.
+- **Give each view one dominant element.** Keep the page simple but not bland,
+  with one strong visual anchor.
 - **Write action labels in the user's language.** Use the specific verb:
   "Save changes", "Publish", "Delete account". Keep the same term through the
   flow. Use active voice, second person, consistent case, and plain words from
@@ -263,7 +275,8 @@ and components. Where it has none, choose a small, consistent system up front.
   number and a short label; details go in a tooltip or the detail view. After
   the first pass, critique the screen again and delete more. Add personality in
   one place, such as a type choice, accent color, illustration, or background
-  treatment, and keep supporting elements quiet.
+  treatment, and keep supporting elements quiet. When UI is removed, delete
+  its styles, props, and dead code.
 - **Motion answers an action.** Use motion to show opening, closing, moving,
   or confirming. Content appears immediately on load; animate only state
   changes caused by an action. Avoid scattered entrance animations and hover

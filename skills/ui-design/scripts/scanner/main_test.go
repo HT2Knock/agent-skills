@@ -199,3 +199,20 @@ func TestRunSkipsDocsAndHonorsMaxFiles(t *testing.T) {
 		t.Errorf("max-files note missing:\n%s", got)
 	}
 }
+
+func TestRunReportsEyebrowCaps(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "Header.tsx")
+	source := `<span className="uppercase tracking-widest">Orders</span>
+`
+	if err := os.WriteFile(path, []byte(source), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	var out bytes.Buffer
+	if err := run([]string{dir}, &out, io.Discard); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(out.String(), "## eyebrow-caps") {
+		t.Errorf("expected eyebrow-caps hit, got:\n%s", out.String())
+	}
+}

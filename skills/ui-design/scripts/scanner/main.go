@@ -229,6 +229,12 @@ var lineRules = []lineRule{
 		gate:        noBlockingRenderGate,
 		matchWindow: matchFlicker,
 	},
+	{
+		id:      "eyebrow-caps",
+		text:    "Typography: no small uppercase eyebrow labels or tracked capitals above headings",
+		needles: []string{"uppercase"},
+		match:   matchEyebrowCaps,
+	},
 }
 
 var (
@@ -280,6 +286,7 @@ var (
 	blockingRender     = regexp.MustCompile(`blocking\s*=\s*["']render["']|HTMLScriptElement\.prototype`)
 	circularProgress   = regexp.MustCompile(`(?i)\b(?:progress-ring|circular-progress|circle-progress|radial-progress|spinner|spinner-border|spinner-grow|loading-spinner)\b`)
 	opacityZero        = regexp.MustCompile(`(?i)opacity\s*:\s*0(?:\.0+)?(?:\s*!important)?\s*;?`)
+	trackedCaps        = regexp.MustCompile(`(?i)(?:text-transform\s*:\s*uppercase[^;}]*letter-spacing|letter-spacing[^;}]*text-transform\s*:\s*uppercase|\buppercase\b[^"']*\b(?:tracking-(?:wide|wider|widest)|letter-spacing)|\btracking-(?:wide|wider|widest)\b[^"']*\buppercase\b)`)
 	gatedValidation    = regexp.MustCompile(`(?i)\.(?:was-validated|touched|dirty|submitted)\b`)
 	customSelect       = regexp.MustCompile(`(?i)\.(?:select2|chosen-container|choices|ts-wrapper)\b`)
 )
@@ -415,6 +422,10 @@ func matchInvalidSelect(lines []string, i int) bool {
 		return false
 	}
 	return visualErrorStyle.MatchString(windowText(lines, i, 0, 6))
+}
+
+func matchEyebrowCaps(line string) bool {
+	return strings.Contains(line, "uppercase") && trackedCaps.MatchString(line)
 }
 
 func matchFlicker(lines []string, i int) bool {

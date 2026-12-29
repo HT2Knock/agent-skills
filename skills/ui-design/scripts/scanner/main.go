@@ -11,6 +11,7 @@ import (
 	"regexp"
 	"runtime"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"unicode/utf8"
@@ -36,6 +37,7 @@ type lineRule struct {
 	match   func(string) bool
 	needles []string
 	fold    bool
+	gate    func(path, text string) bool
 }
 
 var lineRules = []lineRule{
@@ -135,6 +137,32 @@ var lineRules = []lineRule{
 		re:      regexp.MustCompile(`initial=\{\{\s*opacity:\s*0|\banimate-fade-in\b|animate-in\b[^"']*\bfade-in\b|\bopacity-0\b[^"']*animate-`),
 		needles: []string{"initial=", "animate-fade-in", "animate-in", "opacity-0"},
 	},
+	{
+		id:      "deliver-optimized-decorative-images",
+		text:    "Modern Web Guidance: provide standard image-set() alongside -webkit-image-set() for background, content, or mask images",
+		needles: []string{"-webkit-image-set"},
+		match:   matchWebkitImageSet,
+	},
+	{
+		id:      "complex-shapes",
+		text:    "Modern Web Guidance: provide standard mask/mask-image alongside -webkit-mask* properties (skip resets and Safari workarounds)",
+		needles: []string{"-webkit-mask"},
+		match:   matchWebkitMask,
+	},
+	{
+		id:      "icons",
+		text:    "Modern Web Guidance: replace invert/sepia/saturate/hue-rotate filter chains with mask icons and currentColor",
+		needles: []string{"hue-rotate", "sepia"},
+		fold:    true,
+		match:   matchIconFilterHack,
+	},
+	{
+		id:      "customize-scrollbar-color-and-thickness",
+		text:    "Modern Web Guidance: add standard scrollbar-color and scrollbar-width (or scrollbar-width: none) alongside ::-webkit-scrollbar",
+		needles: []string{"::-webkit-scrollbar"},
+		match:   matchWebkitScrollbar,
+		gate:    scrollbarRuleActive,
+	},
 }
 
 var (
@@ -157,6 +185,91 @@ var (
 	scannedSuffixes   = map[string]bool{".tsx": true, ".jsx": true, ".ts": true, ".js": true, ".css": true, ".scss": true, ".html": true, ".vue": true, ".svelte": true}
 	skippedDirs       = map[string]bool{"node_modules": true, ".next": true, "dist": true, "build": true, "coverage": true, ".git": true}
 )
+
+var (
+	decorativeImageSet = regexp.MustCompile(`(?:background(?:-image)?|content|mask(?:-image)?|-webkit-mask(?:-image)?)\s*:[^;]*-webkit-image-set\(`)
+	standardImageSet   = regexp.MustCompile(`(^|[^-\w])image-set\s*\(`)
+	webkitMaskProp     = regexp.MustCompile(`-webkit-mask(?:-[a-z-]+)?\s*:`)
+	standardMaskProp   = regexp.MustCompile(`(?:^|[;{\s])(?:mask|mask-image)\s*:`)
+	maskResetValue     = regexp.MustCompile(`(?i)^\s*(?:none|initial|inherit|unset|revert|revert-layer)(?:\s*!important)?\s*(?:;|$)`)
+	filterDecl         = regexp.MustCompile(`(?:filter|-webkit-filter)\s*:([^;}]*)`)
+	saturateCall       = regexp.MustCompile(`saturate\(\s*([0-9]*\.?[0-9]+)`)
+	nonIconMedia       = regexp.MustCompile(`(?i)\b(?:html|body|video|canvas|iframe|picture|photo|avatar|thumbnail|banner|hero|gallery|backdrop)\b|:host-context\(`)
+	cssMaskProp        = regexp.MustCompile(`(?:-webkit-)?mask(?:-image)?\s*:`)
+	standardScrollbar  = regexp.MustCompile(`(?:^|[;{\s])(?:scrollbar-width|scrollbar-color)\s*:`)
+	scrollbarFallback  = regexp.MustCompile(`(?i)@supports\s+not\s*\([^)]*scrollbar-(?:width|color)`)
+	scrollbarResetFile = regexp.MustCompile(`(?i)(?:^|[\\/._-])(?:reset|normalize|reboot)(?:[\\/._-]|$)`)
+)
+
+func matchWebkitImageSet(line string) bool {
+	if !decorativeImageSet.MatchString(line) {
+		return false
+	}
+	return !standardImageSet.MatchString(line)
+}
+
+func matchWebkitMask(line string) bool {
+	loc := webkitMaskProp.FindStringIndex(line)
+	if loc == nil || standardMaskProp.MatchString(line) {
+		return false
+	}
+	value := line[loc[1]:]
+	if end := strings.IndexByte(value, ';'); end >= 0 {
+		value = value[:end]
+	}
+	if maskResetValue.MatchString(strings.TrimSpace(value) + ";") {
+		return false
+	}
+	lower := strings.ToLower(value)
+	if strings.Contains(lower, "radial-gradient") && strings.Contains(lower, "white") && strings.Contains(lower, "black") {
+		return false
+	}
+	return true
+}
+
+func matchIconFilterHack(line string) bool {
+	decl := filterDecl.FindStringSubmatch(line)
+	if decl == nil || nonIconMedia.MatchString(line) || cssMaskProp.MatchString(line) {
+		return false
+	}
+	value := strings.ToLower(decl[1])
+	if !strings.Contains(value, "invert(") || !strings.Contains(value, "sepia(") ||
+		!strings.Contains(value, "saturate(") || !strings.Contains(value, "hue-rotate(") {
+		return false
+	}
+	sat := saturateCall.FindStringSubmatch(value)
+	if sat == nil {
+		return false
+	}
+	amount, err := strconv.ParseFloat(sat[1], 64)
+	return err == nil && amount != 0
+}
+
+func scrollbarRuleActive(path, text string) bool {
+	base := strings.ToLower(filepath.Base(path))
+	if scrollbarResetFile.MatchString(base) || strings.HasSuffix(base, "userchrome.css") || strings.HasSuffix(base, "usercontent.css") {
+		return false
+	}
+	if standardScrollbar.MatchString(text) || scrollbarFallback.MatchString(text) {
+		return false
+	}
+	return true
+}
+
+func matchWebkitScrollbar(line string) bool {
+	const token = "::-webkit-scrollbar"
+	for offset := 0; ; {
+		idx := strings.Index(line[offset:], token)
+		if idx < 0 {
+			return false
+		}
+		after := offset + idx + len(token)
+		if after >= len(line) || line[after] != '-' && !isWordByte(line[after]) {
+			return true
+		}
+		offset = after
+	}
+}
 
 func matchImgNoSize(line string) bool {
 	for offset := 0; ; {
@@ -235,6 +348,11 @@ func scanFile(path string) result {
 	hasOverscroll := strings.Contains(text, "overscroll")
 	noTableFixed := !strings.Contains(text, "table-fixed") && !strings.Contains(text, "table-layout: fixed")
 
+	active := make([]bool, len(lineRules))
+	for ri, rule := range lineRules {
+		active[ri] = rule.gate == nil || rule.gate(path, text)
+	}
+
 	var prev []string
 	for i, raw := range lines {
 		line := strings.TrimSuffix(raw, "\r")
@@ -242,6 +360,9 @@ func scanFile(path string) result {
 		lower := ""
 		lowerDone := false
 		for ri, rule := range lineRules {
+			if !active[ri] {
+				continue
+			}
 			if len(rule.needles) > 0 {
 				hay := line
 				if rule.fold {

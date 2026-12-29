@@ -1,6 +1,6 @@
 ---
 name: ui-design
-description: "Design, build, or review web UI: hierarchy, layout, spacing, typography, color, depth, images, states, accessibility, forms, motion, responsive behavior, and page performance. Use for a page, component, HTML, CSS, or client UI; a screenshot, design review, audit, or checklist; or Refactoring UI rules."
+description: "Build, fix, or review web UI: hierarchy, layout, typography, color, depth, images, states, accessibility, forms, motion, responsive behavior, and performance. Use for a page, component, HTML, or CSS; a screenshot, mockup, or URL design review; a checklist audit or critique; a visual complaint; or Refactoring UI rules."
 ---
 
 # UI design
@@ -36,30 +36,36 @@ fill gaps and judge the result.
 
 For a review or audit of components, pages, or a diff.
 
-1. Run `<skill-dir>/scripts/scan-ui <target files or dirs>` (add `--changed`
-   to scan only git changed files, `--guide <id>` to filter rules). Open each
+1. Run `<skill-dir>/scripts/scan-ui <target files or dirs>`. Use `--changed`
+   to scan only git changed files and `--guide <id>` to filter rules. Open each
    hit: keep it as a finding with `file:line`, or drop it with a reason.
-   Inventory sections are places to check, not findings. For Modern Web
-   Guidance platform patterns, run `<skill-dir>/scripts/scan-ui --legacy-scan
-   <paths>`; it calls the upstream scanner and prints its keep/drop rubrics.
+   Inventory sections are places to check, not findings.
 2. Walk `references/interface-guidelines.md`. For each section under "Rules",
    in order, search the target files for what each rule names and give every
    rule one mark: flagged (`file:line`), clear, or not applicable.
-3. Done when every rule has a mark. Report in the "Output" format of that file.
+3. For Modern Web Guidance platform patterns, run
+   `<skill-dir>/scripts/scan-ui --legacy-scan <paths>`. It calls the upstream
+   scanner and prints each finding with its keep/drop rubric. Keep verified
+   findings with `file:line`.
+4. Done when every rule in `interface-guidelines.md` has a mark and each
+   scanner hit is kept or dropped. Report in the "Output" format of that file.
    Keep the review read-only unless the user asks for changes.
 
 ### Review a rendered screen
 
 For a screenshot, URL, mockup, or a request for a checklist audit or critique,
 read `references/design-review.md`. When source is also in scope, do the
-source review too and keep the two reports separate.
+source review too and keep the two reports separate. Done when the report
+follows that file's output format and names the mode and checklist in its
+first line.
 
 ### Fix a specific issue
 
 For one visual complaint or "make this look better": read the symptom guide in
 `references/design-principles.md` and the matching section of
 `references/interface-guidelines.md`. Find the cause before editing, make the
-smallest coherent change, and re-render.
+smallest coherent change, and re-render. Done when the cause is fixed and the
+finish check passes on the rendered result.
 
 ## 3. Finish check
 
@@ -67,6 +73,7 @@ smallest coherent change, and re-render.
 - Values come from the project's tokens and components.
 - The layout holds at desktop and mobile widths with the longest real content:
   no clipping, overlap, or horizontal scroll that is not intended.
-- Contrast, focus, labels, and targets meet `references/interface-guidelines.md`.
+- Contrast meets `references/design-principles.md`; focus, labels, and targets
+  meet `references/interface-guidelines.md`.
 - Every state that applies is present and readable.
 - The rendered result is checked, or the unchecked part is named.

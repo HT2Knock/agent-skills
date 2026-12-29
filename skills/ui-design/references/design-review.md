@@ -52,8 +52,8 @@ part you need sits behind a login, ask for a screenshot of it.
 ## Choose the mode
 
 - **A checklist matches** → audit. Say which one, in one line.
-- **Nothing matches** → critique. Never dead-end: the catalogue does not cover
-  every screen, and a useful review is still possible.
+- **Nothing matches** → critique. The catalogue does not cover every screen, so
+  give a useful review without a checklist.
 - **They asked for something quick or narrow** ("quick thoughts", "just the
   layout") → critique, even when a checklist matches.
 
@@ -114,8 +114,8 @@ question marks. Ask for a screenshot before going further.
 
 ### Judge each item
 
-Every item gets one of five markers (listed under Output). Getting these right
-is most of the work:
+Every item gets one of five markers (listed under Audit output). Getting these
+right is most of the work:
 
 - **Partially present** is usually the most useful answer. Use it when
   "present" would overstate and "missing" would be unfair — an error message
@@ -197,8 +197,8 @@ to the table so the two read together.
 The checklist bounds what you check, not what you may notice. When something
 clearly matters and is not on the list — a heading that does not say what
 happens next, a control that is easy to miss — add it at the end, flagged as
-your own observation. Keep it to one or two things; the audit is the main
-event.
+your own observation. Keep it to one or two things; the checklist audit stays
+the focus.
 
 ## Critique
 

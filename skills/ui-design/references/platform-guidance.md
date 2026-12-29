@@ -26,8 +26,8 @@ layout, and client-side UI behavior for the web.
 3. Apply the selected guide: use the modern pattern, add the fallback the
    guide requires, and do not add features the user did not request.
 
-4. Before concluding, check the implementation against the guide: correct
-   pattern, fallback present where required, task fully done.
+4. Done when the implementation uses the guide's pattern, includes each
+   required fallback, and completes the task.
 
 ## Browser support
 
@@ -56,5 +56,4 @@ covers the rest of the modern platform catalog.
 
 `scripts/update-guides.sh` re-syncs the curated subset from
 `GoogleChrome/modern-web-guidance` and regenerates
-`references/guides/index.md`. Run it from the skill directory after reviewing
-the diff.
+`references/guides/index.md`. Run it, then review the diff.

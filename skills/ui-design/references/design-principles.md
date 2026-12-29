@@ -33,14 +33,11 @@ and components. Where it has none, choose a small, consistent system up front.
     for every component.
 - **Give the product a direction.** Density, type choice, color temperature,
   corner shape, and image treatment should fit the product and audience.
-  Remove template markers that come from a generator rather than the
-  product: purple gradients, glows and glowing text, glass panels, pills
-  everywhere, oversized shadows, colored left-border strips on rows and cards,
-  small uppercase eyebrow labels above headings, sparkle icons on AI actions,
-  colored icon tiles with no meaning, a row of three feature cards, a fake
-  dashboard in the hero, graph-paper grid backgrounds, scroll-reveal and fade-in
-  entrance animations, and decorative 01/02/03 numbers on unordered feature
-  lists.
+  Remove template markers that come from a generator rather than the product:
+  purple gradients, glows and glowing text, glass panels, pills everywhere,
+  oversized shadows, colored left-border strips on rows and cards, sparkle
+  icons on AI actions, colored icon tiles with no meaning, a row of three
+  feature cards, and a fake dashboard in the hero.
 - **Keep one app's patterns across screens.** Use the same component, label
   capitalization, and row rhythm for the same job on every screen. Do not let
   two screens style the same control differently.
@@ -66,9 +63,9 @@ and components. Where it has none, choose a small, consistent system up front.
   color, a normal body color, a muted secondary color, and a disabled or
   placeholder color. Use the project's tokens; do not invent a new gray for
   one screen.
-- **Do not put neutral gray text on a colored background.** The eye reads
-  gray as dirty on a hue. Derive the muted text color from the background's
-  hue by adjusting lightness and saturation, then check contrast.
+- **Derive muted text from a colored surface.** Neutral gray reads as dirty on
+  a hue. Adjust the lightness and saturation of the background hue, then check
+  contrast.
 - **Use labels as a last resort.** If context makes the meaning clear, omit the
   label. When a label is needed, make it secondary to its value and place it
   closer to its own content than to the next group.
@@ -120,9 +117,8 @@ and components. Where it has none, choose a small, consistent system up front.
 
 - **Keep the type scale small.** Product UI often needs three or four sizes;
   a marketing page five to seven. Use medium as the default heading weight and
-  semibold as the maximum. A
-  screen that uses every size between 12px and 48px has no hierarchy. Use
-  weight and color to create rank within the scale.
+  semibold as the maximum. A screen that uses every size between 12px and 48px
+  has no hierarchy. Use weight and color to create rank within the scale.
 - **Limit typefaces and weights.** One or two typefaces and a few weights are
   enough. Preserve the project's brand typeface; if none exists, choose a
   readable family and use it consistently. Prefer body text of at least 14px,
@@ -137,10 +133,10 @@ and components. Where it has none, choose a small, consistent system up front.
 - **Use letter spacing intentionally.** Large headings can tighten slightly;
   small uppercase labels usually need more spacing. Do not add negative
   tracking to body text or use all caps for long passages.
-- **Do not style every link blue.** In prose, links need a clear affordance
-  such as an underline or a distinct color that is not carried by color alone.
-  In navigation, buttons, or cards, context already shows interactivity; use
-  the component's own hierarchy and state treatment.
+- **Style links by context.** In prose, links need a clear affordance such as
+  an underline or a distinct color that is not carried by color alone. In
+  navigation, buttons, or cards, context already shows interactivity; use the
+  component's own hierarchy and state treatment.
 - **Use type as content, not decoration.** Do not add a small label above
   every heading, italicize one word for visual interest, put decorative
   01/02/03 numbers on unordered feature lists, or use a display face for labels
@@ -201,9 +197,9 @@ and components. Where it has none, choose a small, consistent system up front.
   buttons, images, or stat tiles.
 - **Use overlap and background interest with care.** A slight overlap can make
   a layout feel designed, but it must not hide content, break focus order, or
-  create unclear click areas. Do not use graph-paper grid backgrounds or
-  repeating decorative patterns behind content. Background gradients should
-  stay quiet enough for text to remain readable.
+  create unclear click areas. Keep content on a flat surface: avoid
+  graph-paper grid backgrounds and repeating decorative patterns. Keep
+  background gradients quiet enough for text to remain readable.
 
 ## 7. Images and icons
 
@@ -239,9 +235,9 @@ and components. Where it has none, choose a small, consistent system up front.
   action. Hide controls such as filters, tabs, or bulk actions that cannot do
   anything yet. Remove onboarding checklists once they are complete.
 - **Loading states preserve the layout.** Use one skeleton that has the final
-  content shape (rows for a list, not cards), or a clear progress indicator for an action.
-  Avoid a blank flash and avoid shifting content after load. Never show success
-  before the operation confirms.
+  content shape (rows for a list, not cards), or a clear progress indicator for
+  an action. Avoid a blank flash and avoid shifting content after load. Never
+  show success before the operation confirms.
 - **Errors are specific and recoverable.** Put field errors inline beside the
   field, focus the first error after submit, and connect the message to the
   control. Name the real cause and the matching action (an expired card and
@@ -265,14 +261,14 @@ and components. Where it has none, choose a small, consistent system up front.
   decide or act: helper text that repeats a label, greeting banners, summary
   cards nobody acts on, and borders nested inside a card. A stat card shows one
   number and a short label; details go in a tooltip or the detail view. After
-  the first pass, critique the screen again and delete more. Add personality in one place, such as a type choice, accent
-  color, illustration, or background treatment, and keep supporting elements
-  quiet.
+  the first pass, critique the screen again and delete more. Add personality in
+  one place, such as a type choice, accent color, illustration, or background
+  treatment, and keep supporting elements quiet.
 - **Motion answers an action.** Use motion to show opening, closing, moving,
-  or confirming. Content is visible immediately on load: do not start
-  sections, tables, or cards at low opacity and fade them in. Avoid scattered
-  entrance animations and hover effects on every element. Respect reduced
-  motion and keep feedback immediate.
+  or confirming. Content appears immediately on load; animate only state
+  changes caused by an action. Avoid scattered entrance animations and hover
+  effects on every element. Respect reduced motion and keep feedback
+  immediate.
 
 ## Symptom guide
 

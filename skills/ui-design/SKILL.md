@@ -36,8 +36,8 @@ fill gaps and judge the result.
 
 For a review or audit of components, pages, or a diff.
 
-1. Run `python3 <skill-dir>/scripts/scan-ui.py <target files or dirs>`. Open
-   each hit: keep it as a finding with `file:line`, or drop it with a reason.
+1. Run `<skill-dir>/scripts/scan-ui <target files or dirs>`. Open each hit:
+   keep it as a finding with `file:line`, or drop it with a reason.
    Inventory sections are places to check, not findings.
 2. Walk `references/interface-guidelines.md`. For each section under "Rules",
    in order, search the target files for what each rule names and give every

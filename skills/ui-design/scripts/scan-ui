@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+src_dir="$script_dir/scanner"
+cache_root="${XDG_CACHE_HOME:-$HOME/.cache}/ui-design"
+binary="$cache_root/scan-ui"
+
+if [[ ! -x "$binary" || "$src_dir/main.go" -nt "$binary" || "$src_dir/go.mod" -nt "$binary" ]]; then
+  if ! command -v go >/dev/null 2>&1; then
+    echo "scan-ui: go is required to build the scanner; install Go and retry" >&2
+    exit 1
+  fi
+  mkdir -p "$cache_root"
+  tmp="$binary.tmp.$$"
+  trap 'rm -f "$tmp"' EXIT
+  (cd "$src_dir" && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o "$tmp" .)
+  mv "$tmp" "$binary"
+  trap - EXIT
+fi
+
+exec "$binary" "$@"

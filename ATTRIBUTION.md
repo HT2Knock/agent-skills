@@ -90,7 +90,7 @@ is removed, and the workflow prefers the vendored subset over the CLI.
 `skills/ui-design/references/guides/index.md` is generated from the upstream
 catalog, and `skills/ui-design/scripts/update-guides.sh` re-syncs both from a
 pinned ref. The CC-BY 4.0 license text is at the source repository.
-`skills/ui-design/scripts/scan-ui.py` is original code. Its scan-then-verify
+`skills/ui-design/scripts/scanner/` is original Go code. Its scan-then-verify
 step (run a pattern scan, then keep or drop each hit) follows the upstream
 `legacy-scan` workflow; no upstream code is copied.
 
@@ -98,7 +98,7 @@ step (run a pattern scan, then keep or drop each hit) follows the upstream
 
 Source: <https://github.com/pbakaus/impeccable> (Apache-2.0), compared at
 `dfc1d23`. Its `detect` step, a deterministic detector whose hits the agent
-then reviews, informed `scan-ui.py`. No Impeccable code or text is included.
+then reviews, informed `scan-ui`. No Impeccable code or text is included.
 
 ## Refactoring UI — book reference
 

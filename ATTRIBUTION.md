@@ -110,21 +110,28 @@ does not reproduce text from the book.
 
 ## UI tips on X — reference only
 
-Read 2026-12-27. Rules in `skills/ui-design` that come from these posts are
-paraphrased; no post text or image is included. Tips that only state a taste
-(one icon pack, no serif, no bold, no middle dots) or a process were not used.
+Read 2026-12-27 and 2026-12-29. Rules in `skills/ui-design` that come from
+these posts are paraphrased; no post text or image is included. Tips that only
+state a taste (one icon pack, no serif, no bold, no middle dots) or a process
+were not used.
 
-- gokhan (@gkurttech), "How to unslop your UI", parts 1-3:
+- gokhan (@gkurttech), "How to unslop your UI", parts 1-4:
   <https://x.com/gkurttech/status/2136014514784989589>,
   <https://x.com/gkurttech/status/2136422260567314558>,
-  <https://x.com/gkurttech/status/2137095387035128179>. Used: no colored
-  left borders, delete repeated helper text, no nested dialogs, literal
-  labels, critique then delete more, badges for exceptions, one skeleton in
-  the final shape, full-row click targets with hover, no glows or gradients,
-  no emoji as icons, no fake live dots, no eyebrow labels, fewer type sizes,
-  real numbers only, one control per job, no sparkle icons, one date and
-  number format, color only for meaning, one primary button, no filler
-  words, fewer nested borders, same page width across a section.
+  <https://x.com/gkurttech/status/2137095387035128179>,
+  <https://x.com/gkurttech/status/2137453999968153607>. Used from parts 1-3:
+  no colored left borders, delete repeated helper text, no nested dialogs,
+  literal labels, critique then delete more, badges for exceptions, one
+  skeleton in the final shape, full-row click targets with hover, no glows or
+  gradients, no emoji as icons, no fake live dots, no eyebrow labels, fewer
+  type sizes, real numbers only, one control per job, no sparkle icons, one
+  date and number format, color only for meaning, one primary button, no
+  filler words, fewer nested borders, same page width across a section. Used
+  from part 4: one-app consistency across screens, no toast for obvious
+  state, error messages with the real cause and matching action, right-aligned
+  tabular numbers, no decorative arrows on buttons, plain domain words, no
+  grid backgrounds, no fade-in on load, numbers only for real steps,
+  concentric nested corners.
 - Hewar (@hewarsaber): <https://x.com/hewarsaber/status/2135501716111954270>
   ("Unable to" error copy), <https://x.com/hewarsaber/status/2133954730334335445>
   and <https://x.com/hewarsaber/status/2134376812696252793> (template markers,

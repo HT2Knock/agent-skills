@@ -59,11 +59,13 @@ part you need sits behind a login, ask for a screenshot of it.
 
 ### Find the checklist
 
-1. Read `references/checklists/index.md`. It lists every checklist by
-   category, description, and file name.
-2. Match the screen against those names and descriptions. When the person
-   names one, use it, and pick the category that matches the screen: Login
-   exists for website, web app, and mobile, with different items.
+1. Search `references/checklists/index.md` for the screen's keywords (for
+   example `rg -i 'dashboard|table|settings' references/checklists/index.md`).
+   It lists every checklist by category, description, and file name. Open the
+   full index only when the screen type is unclear.
+2. Match the screen against the matching lines. When the person names one,
+   use it, and pick the category that matches the screen: Login exists for
+   website, web app, and mobile, with different items.
 3. Read `references/checklists/<file-name>.md`. It carries the items and the
    page URL.
 
@@ -205,9 +207,9 @@ matching checklist to back up a point you already had; do not invent a point
 because an item exists. Cite an item in plain words when it reads naturally,
 and link its page. Two grounded references beat one per point.
 
-Walk the "Review pass" in `references/design-principles.md`, in its order, and
-keep the points that apply. Add purpose and task clarity, affordance, and
-content quality where they matter.
+Use the "Review pass" section of `references/design-principles.md`, in its
+order, and keep the points that apply. Add purpose and task clarity,
+affordance, and content quality where they matter.
 
 If nothing matched, critique without citations and do not mention the gap
 beyond the opening line.

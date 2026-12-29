@@ -58,6 +58,7 @@ reviewing source.
 - Set correct `transform-origin`
 - SVG: transforms on `<g>` wrapper with `transform-box: fill-box; transform-origin: center`
 - Animations interruptible—respond to user input mid-animation
+- Content is visible without entrance animation: no `opacity-0` + fade-in on sections, tables, or cards at page load
 - Autoplay motion >5 seconds alongside other content needs pause, stop, or hide controls
 - Muted decorative loops must stop under `prefers-reduced-motion`
 
@@ -67,7 +68,7 @@ reviewing source.
 - Curly quotes `“` `”` not straight `"`
 - Non-breaking spaces: `10&nbsp;MB`, `⌘&nbsp;K`, brand names
 - Loading states end with `…`: `"Loading…"`, `"Saving…"`
-- `font-variant-numeric: tabular-nums` for number columns/comparisons
+- `font-variant-numeric: tabular-nums` and right alignment for number columns/comparisons
 - Use `text-wrap: balance` or `text-pretty` on headings (prevents widows)
 
 ### Content & Layout from Source
@@ -133,6 +134,8 @@ supported width.
 - Avoid unwanted scrollbars: `overflow-x-hidden` on containers, fix content overflow
 - Flex/grid over JS measurement for layout
 - Content reflows at 320 CSS pixels and survives 200% zoom without clipping or lost controls
+- Nested rounded boxes keep corners concentric: inner radius = outer radius − padding (square when padding > radius)
+- No grid or graph-paper backgrounds behind content; do not draw repeating-line background patterns
 
 ### Dark Mode & Theming
 
@@ -165,9 +168,12 @@ supported width.
 - Active voice: "Install the CLI" not "The CLI will be installed"
 - Title Case for headings/buttons (Chicago style)
 - Numerals for counts: "8 deployments" not "eight"
-- Specific button labels: "Save API Key" not "Continue"
-- Error messages say what failed ("Unable to save view") and the fix or next step
-- Labels name the thing literally ("Files", "Backups"); no slogans or filler verbs (seamlessly, unlock, supercharge, elevate)
+- Specific button labels: "Save API Key" not "Continue"; no decorative `→` glyphs on buttons (chevrons stay on disclosure and navigation rows, external-link marks on external links)
+- Error messages name the real cause and the matching action ("Your card expired in November" + "Change card"); no "Something went wrong", "Oops", or "Try again later"
+- No success toast when the control already shows the new state; use a toast only for async or background results and undo
+- Labels name the thing literally ("Files", "Backups") in the user's domain words, not internal names or codes; no slogans or filler verbs (seamlessly, unlock, supercharge, elevate)
+- Numbers only for a real order: process steps, ranked lists, quantities; no 01/02/03 markers on unordered feature lists
+- Same term, case, and shared component for the same control on every screen
 - Shown metrics and names come from data; no placeholder stats or sample people in shipped UI
 - Second person; avoid first person
 - `&` over "and" where space-constrained

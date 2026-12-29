@@ -22,9 +22,10 @@ fill gaps and judge the result.
 ### Build or change UI
 
 1. Read `references/design-principles.md`.
-2. For HTML, CSS, forms, dialogs, tabs, motion, dark mode, responsive layout,
-   or page performance, read `references/platform-guidance.md` and only the
-   guides that match.
+2. For code-level markup and styles, read `references/interface-guidelines.md`.
+   For HTML, CSS, forms, dialogs, tabs, motion, dark mode, responsive layout,
+   or page performance, also read `references/platform-guidance.md` and only
+   the guides that match.
 3. Build the feature with real content first, then hierarchy, layout, type,
    color, depth, and every state that applies: empty, loading, error, success,
    disabled, hover, focus-visible, active, selected, and long content.

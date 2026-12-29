@@ -6,8 +6,9 @@ layout, and client-side UI behavior for the web.
 
 ## Workflow
 
-1. Read `references/guides/index.md` and select the guide IDs that match the
-   task. Read only the matching files from `references/guides/<id>.md`.
+1. Search `references/guides/index.md` for the task keywords (for example
+   `rg -i 'dialog|form|table' references/guides/index.md`) and select the guide
+   IDs that match. Read only the matching files from `references/guides/<id>.md`.
 
 2. If no vendored guide matches, search the full catalog with the CLI:
 

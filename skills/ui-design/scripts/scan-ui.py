@@ -31,6 +31,10 @@ LINE_RULES = [
     ("emoji-icon", "Images: icons come from the icon set; no emoji as icons", "[\U0001F300-\U0001FAFF✨]"),
     ("filler-copy", "Content & Copy: labels name the thing literally; no filler verbs", r"(?i)[\"'>`][^\"'<>`]*\b(seamless(ly)?|effortless(ly)?|supercharge[sd]?|unlock|elevate)\b"),
     ("hardcoded-date", "Locale & i18n: use Intl.DateTimeFormat", r"toLocaleDateString\(\)|format\([^)]*['\"](dd|DD|MM|yyyy|YYYY)[/\-.]"),
+    ("generic-error", "Content & Copy: error messages name the real cause and matching action", r"(?i)(something went wrong|\boops\b[!.,]?\s|please try again later)"),
+    ("button-arrow", "Content & Copy: no decorative arrows on buttons; chevrons stay on disclosure/navigation rows", r"[→➜➔➝➞➡]"),
+    ("grid-background", "Safe Areas & Layout: no grid or graph-paper backgrounds", r"repeating-linear-gradient|\bbg-grid\b|bg-\[(?:url\([^)]*grid|linear-gradient[^\]]*grid)"),
+    ("fade-in-entrance", "Animation: content is visible without entrance animation", r"initial=\{\{\s*opacity:\s*0|\banimate-fade-in\b|animate-in\b[^\"']*\bfade-in\b|\bopacity-0\b[^\"']*animate-"),
 ]
 
 ID_EXPR = re.compile(r"\{[^{}]*\b\w*(Id|ID|_id|Sku|sku|SKU|Code|code|tracking\w*|Tracking\w*|awb|AWB)\b[^{}]*\}")

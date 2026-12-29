@@ -38,7 +38,12 @@ and components. Where it has none, choose a small, consistent system up front.
   everywhere, oversized shadows, colored left-border strips on rows and cards,
   small uppercase eyebrow labels above headings, sparkle icons on AI actions,
   colored icon tiles with no meaning, a row of three feature cards, a fake
-  dashboard in the hero, and scroll-reveal animations.
+  dashboard in the hero, graph-paper grid backgrounds, scroll-reveal and fade-in
+  entrance animations, and decorative 01/02/03 numbers on unordered feature
+  lists.
+- **Keep one app's patterns across screens.** Use the same component, label
+  capitalization, and row rhythm for the same job on every screen. Do not let
+  two screens style the same control differently.
 - **Keep the system closed.** Use only the project's tokens for color, type,
   spacing, radius, and shadow. When a value is missing, add one token with a
   role name; do not write a raw value. Run the project's token lint if it has
@@ -102,7 +107,8 @@ and components. Where it has none, choose a small, consistent system up front.
   Left-align reading text; center only short headings, empty states, and
   deliberate symmetrical layouts. Align controls, labels, and actions to the
   same edge. Align mixed-size text and icons optically or on a shared
-  baseline.
+  baseline. Right-align numbers in columns and use equal-width digits so
+  amounts line up down the column.
 - **Use relative proportions.** An icon usually matches the size of adjacent
   text. Buttons and inputs share a sensible height family. Avoid one-off
   sizes that fight the scale; if two elements look almost the same size, make
@@ -136,8 +142,10 @@ and components. Where it has none, choose a small, consistent system up front.
   In navigation, buttons, or cards, context already shows interactivity; use
   the component's own hierarchy and state treatment.
 - **Use type as content, not decoration.** Do not add a small label above
-  every heading, italicize one word for visual interest, or use a display face
-  for labels that must be read quickly.
+  every heading, italicize one word for visual interest, put decorative
+  01/02/03 numbers on unordered feature lists, or use a display face for labels
+  that must be read quickly. Keep numbers for a real order: process steps,
+  ranked lists, and quantities.
 
 ## 5. Color
 
@@ -187,10 +195,15 @@ and components. Where it has none, choose a small, consistent system up front.
 - **Use borders sparingly.** Prefer spacing or a surface change first. Keep
   border widths and radii from the project scale; avoid doubled lines where a
   card and its child both draw a border.
+- **Keep nested corners concentric.** The inner radius is the outer radius
+  minus the padding between the boxes. When padding is larger than the radius,
+  the inner corner is square (0). Apply this to cards that hold inputs,
+  buttons, images, or stat tiles.
 - **Use overlap and background interest with care.** A slight overlap can make
   a layout feel designed, but it must not hide content, break focus order, or
-  create unclear click areas. Background patterns and gradients should stay
-  quiet enough for text to remain readable.
+  create unclear click areas. Do not use graph-paper grid backgrounds or
+  repeating decorative patterns behind content. Background gradients should
+  stay quiet enough for text to remain readable.
 
 ## 7. Images and icons
 
@@ -231,14 +244,20 @@ and components. Where it has none, choose a small, consistent system up front.
   before the operation confirms.
 - **Errors are specific and recoverable.** Put field errors inline beside the
   field, focus the first error after submit, and connect the message to the
-  control. Say what happened and how to fix it; keep the user's input.
+  control. Name the real cause and the matching action (an expired card and
+  "Change card"); never "Something went wrong" or "Oops". Say what happened and
+  how to fix it; keep the user's input and say whether anything was saved.
+- **Let visible state confirm itself.** A switch, checkbox, or saved row that
+  already shows the new state does not need a success toast. Use a toast for a
+  background or async result and for an undo offer.
 - **Choose the right control.** Use buttons for actions and links for
   navigation. Use checkboxes for independent choices, radios for a few
   exclusive choices, selects for longer exclusive lists, and switches for
   immediate settings. Do not use a control just because it looks more modern.
 - **Write action labels in the user's language.** Use the specific verb:
   "Save changes", "Publish", "Delete account". Keep the same term through the
-  flow. Use active voice, second person, and consistent case. Ask for
+  flow. Use active voice, second person, consistent case, and plain words from
+  the user's domain, not internal names, codes, or system jargon. Ask for
   confirmation or provide undo for destructive actions; avoid vague Yes/No
   dialogs.
 - **Remove clutter before adding decoration.** Delete redundant labels,
@@ -250,8 +269,10 @@ and components. Where it has none, choose a small, consistent system up front.
   color, illustration, or background treatment, and keep supporting elements
   quiet.
 - **Motion answers an action.** Use motion to show opening, closing, moving,
-  or confirming. Avoid scattered entrance animations and hover effects on
-  every element. Respect reduced motion and keep feedback immediate.
+  or confirming. Content is visible immediately on load: do not start
+  sections, tables, or cards at low opacity and fade them in. Avoid scattered
+  entrance animations and hover effects on every element. Respect reduced
+  motion and keep feedback immediate.
 
 ## Symptom guide
 

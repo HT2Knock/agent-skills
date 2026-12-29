@@ -36,9 +36,12 @@ fill gaps and judge the result.
 
 For a review or audit of components, pages, or a diff.
 
-1. Run `<skill-dir>/scripts/scan-ui <target files or dirs>`. Open each hit:
-   keep it as a finding with `file:line`, or drop it with a reason.
-   Inventory sections are places to check, not findings.
+1. Run `<skill-dir>/scripts/scan-ui <target files or dirs>` (add `--changed`
+   to scan only git changed files, `--guide <id>` to filter rules). Open each
+   hit: keep it as a finding with `file:line`, or drop it with a reason.
+   Inventory sections are places to check, not findings. For Modern Web
+   Guidance platform patterns, run `<skill-dir>/scripts/scan-ui --legacy-scan
+   <paths>`; it calls the upstream scanner and prints its keep/drop rubrics.
 2. Walk `references/interface-guidelines.md`. For each section under "Rules",
    in order, search the target files for what each rule names and give every
    rule one mark: flagged (`file:line`), clear, or not applicable.

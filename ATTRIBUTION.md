@@ -92,10 +92,13 @@ catalog, and `skills/ui-design/scripts/update-guides.sh` re-syncs both from a
 pinned ref. The CC-BY 4.0 license text is at the source repository.
 `skills/ui-design/scripts/scanner/` is original Go code. Its scan-then-verify
 step (run a pattern scan, then keep or drop each hit) follows the upstream
-`legacy-scan` workflow; no upstream code is copied. Four Go detectors
+`legacy-scan` workflow; no upstream code is copied. A small Go detector set
 (`complex-shapes`, `deliver-optimized-decorative-images`, `icons`,
-`customize-scrollbar-color-and-thickness`) port the intent of upstream
-`legacy-scan` rules; the rest of the catalog stays with the upstream CLI.
+`customize-scrollbar-color-and-thickness`, `progress`, `switch`,
+`validate-input-after-interaction`, `select-menu-interaction`,
+`flicker-free-client-side-ab-testing`) ports the intent of upstream
+`legacy-scan` rules. `scan-ui --legacy-scan` calls the upstream CLI for the
+rest of the catalog.
 
 ## Impeccable — reference only
 

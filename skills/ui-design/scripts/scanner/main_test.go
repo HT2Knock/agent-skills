@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -24,7 +25,7 @@ func TestRunReportsPartFourRules(t *testing.T) {
 		t.Fatal(err)
 	}
 	var out bytes.Buffer
-	if err := run([]string{dir}, &out); err != nil {
+	if err := run([]string{dir}, &out, io.Discard); err != nil {
 		t.Fatal(err)
 	}
 	got := out.String()
@@ -52,7 +53,7 @@ func TestRunSkipsCleanFile(t *testing.T) {
 		t.Fatal(err)
 	}
 	var out bytes.Buffer
-	if err := run([]string{dir}, &out); err != nil {
+	if err := run([]string{dir}, &out, io.Discard); err != nil {
 		t.Fatal(err)
 	}
 	if out.Len() != 0 {
@@ -72,7 +73,7 @@ func TestRunReportsModernWebGuidanceCssRules(t *testing.T) {
 		t.Fatal(err)
 	}
 	var out bytes.Buffer
-	if err := run([]string{dir}, &out); err != nil {
+	if err := run([]string{dir}, &out, io.Discard); err != nil {
 		t.Fatal(err)
 	}
 	got := out.String()
@@ -102,10 +103,99 @@ func TestRunSkipsModernWebGuidanceFallbacks(t *testing.T) {
 		t.Fatal(err)
 	}
 	var out bytes.Buffer
-	if err := run([]string{dir}, &out); err != nil {
+	if err := run([]string{dir}, &out, io.Discard); err != nil {
 		t.Fatal(err)
 	}
 	if out.Len() != 0 {
 		t.Errorf("expected no findings, got:\n%s", out.String())
+	}
+}
+
+func TestRunReportsWindowAndCssGuideRules(t *testing.T) {
+	dir := t.TempDir()
+	tsx := filepath.Join(dir, "Progress.tsx")
+	source := `export function Progress() {
+	return (
+		<div
+			role="progressbar"
+			aria-valuenow={10}
+			aria-valuemin={0}
+			aria-valuemax={100}
+		/>
+	);
+}
+export function Toggle() {
+	return <input type="checkbox" role="switch" />;
+}
+`
+	if err := os.WriteFile(tsx, []byte(source), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	css := filepath.Join(dir, "form.css")
+	cssSource := `input:invalid { border-color: red; }
+.async-hide { opacity: 0 !important; }
+`
+	if err := os.WriteFile(css, []byte(cssSource), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	var out bytes.Buffer
+	if err := run([]string{dir}, &out, io.Discard); err != nil {
+		t.Fatal(err)
+	}
+	got := out.String()
+	for _, want := range []string{"## progress", "## switch", "## validate-input-after-interaction", "## flicker-free-client-side-ab-testing"} {
+		if !strings.Contains(got, want) {
+			t.Errorf("output missing %q:\n%s", want, got)
+		}
+	}
+}
+
+func TestRunGuideFilterAndCaps(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "Bad.tsx")
+	source := `<button>Go →</button>
+<p>Go →</p>
+<p>Go →</p>
+`
+	if err := os.WriteFile(path, []byte(source), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	var out bytes.Buffer
+	if err := run([]string{"--guide", "button-arrow", "--max-per-file", "1", dir}, &out, io.Discard); err != nil {
+		t.Fatal(err)
+	}
+	got := out.String()
+	if !strings.Contains(got, "## button-arrow") || strings.Contains(got, "## generic-error") {
+		t.Errorf("guide filter failed:\n%s", got)
+	}
+	if strings.Count(got, "Bad.tsx:") != 1 || !strings.Contains(got, "... 2 more") {
+		t.Errorf("per-file cap failed:\n%s", got)
+	}
+}
+
+func TestRunSkipsDocsAndHonorsMaxFiles(t *testing.T) {
+	dir := t.TempDir()
+	for _, name := range []string{"a.tsx", "b.tsx"} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte("<p>Go →</p>\n"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	docs := filepath.Join(dir, "docs")
+	if err := os.MkdirAll(docs, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(docs, "demo.tsx"), []byte("<p>Go →</p>\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	var out bytes.Buffer
+	if err := run([]string{"--max-files", "1", dir}, &out, io.Discard); err != nil {
+		t.Fatal(err)
+	}
+	got := out.String()
+	if strings.Contains(got, "demo.tsx") {
+		t.Errorf("docs dir was scanned:\n%s", got)
+	}
+	if !strings.Contains(got, "note: scanned 1 of 2 files") {
+		t.Errorf("max-files note missing:\n%s", got)
 	}
 }

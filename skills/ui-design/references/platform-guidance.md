@@ -38,14 +38,19 @@ layout, and client-side UI behavior for the web.
 
 ## Legacy scans
 
-For an open-ended modernization request, run:
+For platform-pattern checks or an open-ended modernization request, run the
+skill wrapper:
 
 ```sh
-DISABLE_TELEMETRY=1 npx -y modern-web-guidance@latest legacy-scan <path> --json
+<skill-dir>/scripts/scan-ui --legacy-scan <path>
 ```
 
-Check each finding against its `keepWhen` / `dropWhen` rubric and drop false
-positives before reporting.
+It runs `npx -y modern-web-guidance@latest legacy-scan --json` and prints
+each finding with its `keepWhen` / `dropWhen` rubric. Use `--guide <id>` to
+limit it to one guide. Check each finding against its rubric and drop false
+positives before reporting. The fast local `scan-ui` scan covers code-level UI
+rules and a small port of upstream CSS/DOM detectors; the upstream scanner
+covers the rest of the modern platform catalog.
 
 ## Updating the local guides
 

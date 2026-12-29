@@ -46,6 +46,8 @@ reviewing source.
 - Errors inline next to fields; focus first error on submit; link the error with `aria-describedby` and set `aria-invalid`
 - Labels stay visible; a placeholder is an example, not a label
 - One label per input; add no sublabel except an error
+- Group related fields under one heading or fieldset; use more space between groups than between fields
+- Use a select or menu instead of a segmented control that squeezes labels into a narrow row
 - Placeholders end with `…` and show example pattern
 - `autocomplete="off"` on non-auth fields to avoid password manager triggers
 - Warn before navigation with unsaved changes (`beforeunload` or router guard)
@@ -101,6 +103,7 @@ supported width.
 - Below-fold images: `loading="lazy"`
 - Above-fold critical images: `priority` or `fetchpriority="high"`
 - Icons come from the project's one icon set; no emoji as icons
+- Use the brand, dependency, or integration logo instead of a repeated word label; keep an accessible name
 
 ### Performance
 

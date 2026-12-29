@@ -35,11 +35,13 @@ and components. Where it has none, choose a small, consistent system up front.
     for every component.
 - **Give the product a direction.** Density, type choice, color temperature,
   corner shape, and image treatment should fit the product and audience.
-  Remove template markers that come from a generator rather than the product:
-  purple gradients, glows and glowing text, glass panels, pills everywhere,
-  oversized shadows, colored left-border strips on rows and cards, sparkle
-  icons on AI actions, colored icon tiles with no meaning, a row of three
-  feature cards, and a fake dashboard in the hero.
+  Choose the typeface and icon style deliberately instead of generator defaults
+  (system or Inter-like body font, stock line icons) when the project has no
+  system. Remove template markers that come from a generator rather than the
+  product: purple gradients, glows and glowing text, glass panels, pills
+  everywhere, oversized shadows, colored left-border strips on rows and cards,
+  sparkle icons on AI actions, colored icon tiles with no meaning, a row of
+  three feature cards, and a fake dashboard in the hero.
 - **Keep one app's patterns across screens.** Use the same component, label
   capitalization, and row rhythm for the same job on every screen. Do not let
   two screens style the same control differently.
@@ -162,9 +164,10 @@ and components. Where it has none, choose a small, consistent system up front.
   large surfaces. Reserve saturated color for small emphasis: the primary
   action, status, or one brand accent. Multiple loud colors compete and make
   everything look equally important.
-- **Avoid pure black and pure white as defaults.** Use dark near-black for
-  text and a slightly tinted off-white for surfaces. Pure extremes look harsh
-  and make subtle borders and elevation harder to see.
+- **Choose surface colors deliberately.** Avoid the default warm beige or cream
+  page background as well as pure black and pure white defaults. Use the
+  project's neutral or brand-tinted surface; pure extremes look harsh and make
+  subtle borders and elevation harder to see.
 - **Meet contrast on real surfaces.** Normal text needs 4.5:1; large text and
   meaningful UI boundaries or icons need 3:1. Check the actual foreground and
   background pairs, including hover, focus, disabled, and both themes. Do not
@@ -224,6 +227,8 @@ and components. Where it has none, choose a small, consistent system up front.
   missing avatar, and a clear error or retry for a failed image.
 - **Draw charts as data.** Use straight lines and square marks, and always show
   isolated data points.
+- **Use logos for brands and integrations.** Replace repeated word labels with
+  the recognized logo when the project has one, and keep an accessible name.
 - **Use one icon family.** Keep stroke width, fill style, size, and alignment
   consistent with the adjacent text. Decorative icons are hidden from
   assistive technology; icon-only controls need an accessible name. Do not mix
@@ -262,6 +267,9 @@ and components. Where it has none, choose a small, consistent system up front.
   immediate settings. Do not use a control just because it looks more modern.
 - **Give each view one dominant element.** Keep the page simple but not bland,
   with one strong visual anchor.
+- **Give text room.** Do not squeeze labels into narrow columns or place a
+  segmented control beside long wrapping descriptions; stack the row or use a
+  dropdown when the labels do not fit.
 - **Write action labels in the user's language.** Use the specific verb:
   "Save changes", "Publish", "Delete account". Keep the same term through the
   flow. Use active voice, second person, consistent case, and plain words from

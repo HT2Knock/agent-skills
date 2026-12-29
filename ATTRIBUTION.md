@@ -121,11 +121,12 @@ these posts are paraphrased; no post text or image is included. Tips that only
 state a taste (one icon pack, no serif, no bold, no middle dots) or a process
 were not used.
 
-- gokhan (@gkurttech), "How to unslop your UI", parts 1-4:
+- gokhan (@gkurttech), "How to unslop your UI", parts 1-5:
   <https://x.com/gkurttech/status/2136014514784989589>,
   <https://x.com/gkurttech/status/2136422260567314558>,
   <https://x.com/gkurttech/status/2137095387035128179>,
-  <https://x.com/gkurttech/status/2137453999968153607>. Used from parts 1-3:
+  <https://x.com/gkurttech/status/2137453999968153607>,
+  <https://x.com/gkurttech/status/2137800281685471526>. Used from parts 1-3:
   no colored left borders, delete repeated helper text, no nested dialogs,
   literal labels, critique then delete more, badges for exceptions, one
   skeleton in the final shape, full-row click targets with hover, no glows or
@@ -137,7 +138,12 @@ were not used.
   state, error messages with the real cause and matching action, right-aligned
   tabular numbers, no decorative arrows on buttons, plain domain words, no
   grid backgrounds, no fade-in on load, numbers only for real steps,
-  concentric nested corners.
+  concentric nested corners. Used from part 5: one strong visual anchor,
+  deliberate surfaces instead of default beige pages, filters in the URL, no
+  separator characters, give text room instead of squeezing narrow controls,
+  controls next to what they change, skip greetings, group related fields,
+  deliberate typeface and icon style instead of defaults, and logos for brands
+  and integrations.
 - Hewar (@hewarsaber): <https://x.com/hewarsaber/status/2135501716111954270>
   ("Unable to" error copy), <https://x.com/hewarsaber/status/2133954730334335445>
   and <https://x.com/hewarsaber/status/2134376812696252793> (template markers,
@@ -154,8 +160,8 @@ Source: <https://github.com/gwevans/skills> (`skills/deslop-ui`,
 <https://github.com/gwevans/skills/blob/main/skills/deslop-ui/SKILL.md>),
 copyright Grant Evans. Checked 2026-12-29 after @gkurttech pointed to it as a
 skill for the "How to unslop your UI" rules. Rules in `skills/ui-design` that
-follow it are paraphrased; no text is copied. Taste and product-specific tips
-(logos in place of names, page tint, promotional exceptions) were not used.
+follow it are paraphrased; no text is copied. Product-specific tips
+(promotional UI exceptions) were not used.
 
 ## Jane Street socratic-tutor — MIT
 
